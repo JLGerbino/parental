@@ -235,8 +235,9 @@ try {
   return (
     <div>
       <div className="card">
-        <h2>{t("yaTenesGrupo")}</h2>
-        <h4>{t("ingresaAca")}</h4>
+        {/* <h2>{t("yaTenesGrupo")}</h2> */}
+        <h4>Si ya tenés un grupo</h4>
+        <h4>familiar ingresá acá</h4>
         <div>
           <input
             placeholder={t("nombreGrupo")}
@@ -281,7 +282,7 @@ try {
                 maxLength={6}
                 onChange={(e) => setCode(e.target.value)}
               />
-              <div>
+              {/* <div>
                 <label>
                   <input
                     className="checkbox"
@@ -297,7 +298,7 @@ try {
                     }}
                   />
                   {t("administradorGrupo")}
-                </label></div>
+                </label></div> */}
               {isAdmin && (
                 <div>
                   <input

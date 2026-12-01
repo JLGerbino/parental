@@ -14,6 +14,14 @@ import {
   updateDoc,
   writeBatch,
 } from "firebase/firestore";
+import {
+  mostrarAdvertencia,
+  mostrarError,
+  mostrarExito,
+  mostrarCarga,
+  cerrarCarga,
+} from "../utils/alerts"; 
+import Swal from "sweetalert2";
 
 
 
@@ -727,14 +735,24 @@ transaction.set(notificationRef, {
 };
 
 
-const handleWithdrawProposal = async (proposal) => {
-  const confirmed = window.confirm(
-    "¿Querés retirar esta propuesta? El otro responsable ya no podrá aceptarla ni rechazarla."
-  );
 
-  if (!confirmed) return;
+const handleWithdrawProposal = async (proposal) => {
+  const confirmed = await Swal.fire({
+    icon: "warning",
+    title: "¿Retirar propuesta?",
+    text: "El otro responsable ya no podrá aceptarla ni rechazarla.",
+    showCancelButton: true,
+    confirmButtonText: "Sí, retirar",
+    cancelButtonText: "Cancelar",
+    confirmButtonColor: "#2c4192",
+    cancelButtonColor: "#777777",
+  });
+
+  if (!confirmed.isConfirmed) return;
 
   try {
+    mostrarCarga("Retirando propuesta...");
+
     setWithdrawingProposalId(proposal.id);
 
     const proposalRef = doc(
@@ -757,14 +775,24 @@ const handleWithdrawProposal = async (proposal) => {
         : prev
     );
 
-    window.alert("La propuesta fue retirada correctamente.");
+    cerrarCarga();
+
+    await mostrarExito("La propuesta fue retirada correctamente.");
+
   } catch (error) {
     console.error("Error al retirar la propuesta:", error);
-    window.alert("No se pudo retirar la propuesta. Intentá nuevamente.");
+
+    cerrarCarga();
+
+    await mostrarError(
+      "No se pudo retirar la propuesta. Intentá nuevamente."
+    );
+
   } finally {
     setWithdrawingProposalId(null);
   }
 };
+
   
 const closeSchedule = async () => {
   if (saving || scheduleClosed) return;

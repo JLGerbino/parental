@@ -9,6 +9,13 @@ import {
 import { db } from "../firebase";
 import { calculateBalance } from "../utils/calculateBalance";
 import "./Movements.css";
+import {
+  mostrarAdvertencia,
+  mostrarError,
+  mostrarExito,
+  mostrarCarga,
+  cerrarCarga,
+} from "../utils/alerts"; 
 import Swal from "sweetalert2";
 
 
@@ -105,30 +112,33 @@ function Movements({
 
 
 
+
 const guardarPago = async () => {
   const importeNumerico = Number(importePago);
 
   if (!deudaSeleccionada) {
-    alert("No se encontró una deuda para registrar.");
+    await mostrarAdvertencia("No se encontró una deuda para registrar.");
     return;
   }
 
   if (!importeNumerico || importeNumerico <= 0) {
-    alert("Ingresá un importe válido.");
+    await mostrarAdvertencia("Ingresá un importe válido.");
     return;
   }
 
   if (importeNumerico > deudaSeleccionada.amount) {
-    alert("El importe no puede superar la deuda pendiente.");
+    await mostrarAdvertencia("El importe no puede superar la deuda pendiente.");
     return;
   }
 
   if (!user?.uid || !responsableVinculado?.id) {
-    alert("No se pudo identificar al responsable.");
+    await mostrarAdvertencia("No se pudo identificar al responsable.");
     return;
   }
 
   try {
+    mostrarCarga("Registrando pago...");
+
     const pago = {
       fromResponsibleId: deudaSeleccionada.fromResponsibleId,
       fromName: deudaSeleccionada.from,
@@ -172,41 +182,58 @@ const guardarPago = async () => {
       );
     }
 
-    alert("Pago registrado. Queda pendiente de confirmación.");
+    cerrarCarga();
 
     setMostrarFormularioPago(false);
     setDeudaSeleccionada(null);
     setImportePago("");
     setMetodoPago("transfer");
 
+    await mostrarExito(
+      "Pago registrado. Queda pendiente de confirmación."
+    );
+
   } catch (error) {
     console.error("Error al registrar el pago:", error);
-    alert("No se pudo registrar el pago.");
+
+    cerrarCarga();
+
+    await mostrarError("No se pudo registrar el pago.");
   }
 };
 
 
 
+
+
 const guardarGasto = async () => {
   if (!descripcion.trim()) {
-    alert("Ingresá una descripción para el gasto.");
+    await mostrarAdvertencia("Ingresá una descripción para el gasto.");
     return;
   }
+
   const importeNumerico = Number(importe);
 
   if (!importe || !Number.isFinite(importeNumerico) || importeNumerico <= 0) {
-    alert("Ingresá un importe válido.");
+    await mostrarAdvertencia("Ingresá un importe válido.");
     return;
   }
+
   if (!responsableVinculado || !user) {
-    alert("No se pudo identificar al responsable.");
+    await mostrarAdvertencia("No se pudo identificar al responsable.");
     return;
   }
+
   if (tipoGasto === "compartido" && !acuerdoVigente) {
-    alert("Primero deben tener un acuerdo de distribución aprobado.");
+    await mostrarAdvertencia(
+      "Primero deben tener un acuerdo de distribución aprobado."
+    );
     return;
   }
+
   try {
+    mostrarCarga("Registrando gasto...");
+
     const gasto = {
       descripcion: descripcion.trim(),
       importe: importeNumerico,
@@ -217,6 +244,7 @@ const guardarGasto = async () => {
       hijos: hijosSeleccionados,
       createdAt: serverTimestamp(),
     };
+
     if (tipoGasto === "compartido") {
       gasto.distribucion = {
         responsibleA: {
@@ -228,15 +256,19 @@ const guardarGasto = async () => {
           percentage: acuerdoVigente.responsibleB.percentage,
         },
       };
+
       gasto.acuerdoId = acuerdoVigente.id;
     }
+
     const gastoRef = await addDoc(
       collection(db, "groups", groupId, "expenses"),
       gasto
     );
+
     const otroResponsable = responsables.find(
       (responsable) => responsable.id !== responsableVinculado.id
     );
+
     if (otroResponsable?.linkedUid) {
       await addDoc(
         collection(db, "groups", groupId, "notifications"),
@@ -253,55 +285,72 @@ const guardarGasto = async () => {
         }
       );
     }
+
     setDescripcion("");
     setImporte("");
     setTipoGasto("compartido");
     setHijosSeleccionados([]);
     setTodosSeleccionados(false);
     setMostrarFormularioGasto(false);
-    //alert("Gasto registrado correctamente.");
-    return Swal.fire({
-              icon: "warning",
-              title: "se carga el gasto gil",
-              background: "#dee0e0",
-              color: "#283655",
-              iconColor: "#269181",
-              confirmButtonColor: "#35b67e",
-              confirmButtonText: "cerrar"
-            });
+
+    cerrarCarga();
+
+    await mostrarExito("Gasto registrado correctamente.");
+
   } catch (error) {
     console.error("Error al guardar el gasto:", error);
-    alert("No se pudo guardar el gasto.");
+
+    cerrarCarga();
+
+    await mostrarError("No se pudo guardar el gasto.");
   }
 };
 
 
 
+
 const resolverPago = async (pago, decision) => {
   if (!user?.uid || !responsableVinculado?.id) {
-    alert("No se pudo identificar al responsable.");
+    await mostrarAdvertencia("No se pudo identificar al responsable.");
     return;
   }
 
   if (pago.toResponsibleId !== responsableVinculado.id) {
-    alert("No tenés autorización para resolver este pago.");
+    await mostrarAdvertencia("No tenés autorización para resolver este pago.");
     return;
   }
 
   if (pago.status !== "pending") {
-    alert("Este pago ya fue resuelto.");
+    await mostrarAdvertencia("Este pago ya fue resuelto.");
     return;
   }
 
-  const confirmar = window.confirm(
-    decision === "confirmed"
+  const confirmar = await Swal.fire({
+    icon: "warning",
+    title: decision === "confirmed"
+      ? "¿Confirmar recepción?"
+      : "¿Rechazar pago?",
+    text: decision === "confirmed"
       ? "¿Confirmás que recibiste este pago?"
-      : "¿Estás seguro de que querés rechazar este pago?"
-  );
+      : "¿Estás seguro de que querés rechazar este pago?",
+    showCancelButton: true,
+    confirmButtonText: decision === "confirmed"
+      ? "Sí, confirmar"
+      : "Sí, rechazar",
+    cancelButtonText: "Cancelar",
+    confirmButtonColor: "#2c4192",
+    cancelButtonColor: "#777777",
+  });
 
-  if (!confirmar) return;
+  if (!confirmar.isConfirmed) return;
 
   try {
+    mostrarCarga(
+      decision === "confirmed"
+        ? "Confirmando pago..."
+        : "Rechazando pago..."
+    );
+
     const paymentRef = doc(
       db,
       "groups",
@@ -348,7 +397,9 @@ const resolverPago = async (pago, decision) => {
       );
     }
 
-    alert(
+    cerrarCarga();
+
+    await mostrarExito(
       decision === "confirmed"
         ? "Pago confirmado correctamente."
         : "Pago rechazado."
@@ -356,7 +407,10 @@ const resolverPago = async (pago, decision) => {
 
   } catch (error) {
     console.error("Error al resolver el pago:", error);
-    alert("No se pudo actualizar el pago.");
+
+    cerrarCarga();
+
+    await mostrarError("No se pudo actualizar el pago.");
   }
 };
 
@@ -574,6 +628,15 @@ return (
       >
         {movimiento.tipoMovimiento === "gasto" ? (
           <>
+
+          <p className="movement-date">
+          {" "}
+          {movimiento.createdAt?.toDate
+            ? movimiento.createdAt.toDate().toLocaleDateString("es-AR")
+            : "Fecha pendiente"}
+        </p>
+
+
             <div>
               <strong>
                 {movimiento.descripcion || "Gasto sin descripción"}
@@ -642,12 +705,7 @@ return (
           </>
         )}
 
-        <p className="movement-date">
-          Cargado el:{" "}
-          {movimiento.createdAt?.toDate
-            ? movimiento.createdAt.toDate().toLocaleDateString("es-AR")
-            : "Fecha pendiente"}
-        </p>
+        
       </article>
     ))
   )}

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { calculateBalance } from "../utils/calculateBalance";
 import {
@@ -10,6 +9,14 @@ import {
 } from "firebase/firestore";
 import { db } from "../firebase";
 import "./Expenses.css";
+import {
+  mostrarAdvertencia,
+  mostrarError,
+  mostrarExito,
+  mostrarCarga,
+  cerrarCarga,
+} from "../utils/alerts"; 
+import Swal from "sweetalert2";
 
 function Expenses({
   groupId,
@@ -61,68 +68,79 @@ function Expenses({
     (r) => r.id === propuestaRecibida?.responsibleB.id
   );
 
+  
   const enviarPropuesta = async () => {
-    if (!porcentajeValido) return;
-
-    if (!responsableVinculado || !otroResponsable) {
-      alert("No se encontraron los dos responsables.");
-      return;
-    }
-
-    if (propuestaPendiente) {
-      alert("Ya existe una propuesta pendiente de aceptación.");
-      return;
-    }
-
-    try {
-      const agreementRef = await addDoc(
-  collection(db, "groups", groupId, "expenseAgreements"),
-  {
-    responsibleA: {
-      id: responsableVinculado.id,
-      percentage: Number(porcentajePropio),
-    },
-    responsibleB: {
-      id: otroResponsable.id,
-      percentage: porcentajeOtro,
-    },
-    proposedByUid: user.uid,
-    proposedAt: serverTimestamp(),
-    acceptedByUid: null,
-    acceptedAt: null,
-    status: "pending",
-    effectiveFrom: null,
+  if (!porcentajeValido) return;
+  if (!responsableVinculado || !otroResponsable) {
+    await mostrarAdvertencia(
+      "No se encontraron los dos responsables."
+    );
+    return;
   }
-);
-
-if (otroResponsable.linkedUid) {
-  await addDoc(
-    collection(db, "groups", groupId, "notifications"),
-    {
-      type: "expense_agreement_proposed",
-      actorUid: user.uid,
-      actorName: responsableVinculado.nombre,
-      recipientUid: otroResponsable.linkedUid,
-      message: "propuso un nuevo acuerdo de distribución de gastos.",
-      agreementId: agreementRef.id,
-      readBy: [],
-      deletedBy: [],
-      createdAt: serverTimestamp(),
+  if (propuestaPendiente) {
+    await mostrarAdvertencia(
+      "Ya existe una propuesta pendiente de aceptación."
+    );
+    return;
+  }
+  try {
+    mostrarCarga("Enviando propuesta...");
+    const agreementRef = await addDoc(
+      collection(db, "groups", groupId, "expenseAgreements"),
+      {
+        responsibleA: {
+          id: responsableVinculado.id,
+          percentage: Number(porcentajePropio),
+        },
+        responsibleB: {
+          id: otroResponsable.id,
+          percentage: porcentajeOtro,
+        },
+        proposedByUid: user.uid,
+        proposedAt: serverTimestamp(),
+        acceptedByUid: null,
+        acceptedAt: null,
+        status: "pending",
+        effectiveFrom: null,
+      }
+    );
+    if (otroResponsable.linkedUid) {
+      await addDoc(
+        collection(db, "groups", groupId, "notifications"),
+        {
+          type: "expense_agreement_proposed",
+          actorUid: user.uid,
+          actorName: responsableVinculado.nombre,
+          recipientUid: otroResponsable.linkedUid,
+          message: "propuso un nuevo acuerdo de distribución de gastos.",
+          agreementId: agreementRef.id,
+          readBy: [],
+          deletedBy: [],
+          createdAt: serverTimestamp(),
+        }
+      );
     }
-  );
-}
-      setMostrarPropuesta(false);
-      alert("Propuesta enviada correctamente.");
-    } catch (error) {
-      console.error("Error al enviar la propuesta:", error);
-      alert("No se pudo enviar la propuesta.");
-    }
-  };
+    Swal.close();
+    setMostrarPropuesta(false);
+    await mostrarExito(
+      "La propuesta se envió correctamente."
+    );
+  } catch (error) {
+    console.error("Error al enviar la propuesta:", error);
+    Swal.close();
+    await mostrarError(
+      "No se pudo enviar la propuesta. Intentá nuevamente."
+    );
+  }
+};
 
-  const aceptarPropuesta = async () => {
+ 
+const aceptarPropuesta = async () => {
   if (!propuestaRecibida) return;
 
   try {
+    mostrarCarga("Aceptando propuesta...");
+
     const agreementRef = doc(
       db,
       "groups",
@@ -155,49 +173,39 @@ if (otroResponsable.linkedUid) {
       );
     }
 
-    alert("Acuerdo de distribución aceptado correctamente.");
+    cerrarCarga();
+
+    await mostrarExito(
+      "Acuerdo de distribución aceptado correctamente."
+    );
   } catch (error) {
     console.error("Error al aceptar el acuerdo:", error);
-    alert("No se pudo aceptar el acuerdo.");
+
+    cerrarCarga();
+
+    await mostrarError("No se pudo aceptar el acuerdo.");
   }
 };
 
-  // const aceptarPropuesta = async () => {
-  //   if (!propuestaRecibida) return;
-
-  //   try {
-  //     const agreementRef = doc(
-  //       db,
-  //       "groups",
-  //       groupId,
-  //       "expenseAgreements",
-  //       propuestaRecibida.id
-  //     );
-
-  //     await updateDoc(agreementRef, {
-  //       status: "approved",
-  //       acceptedByUid: user.uid,
-  //       acceptedAt: serverTimestamp(),
-  //       effectiveFrom: serverTimestamp(),
-  //     });
-
-  //     alert("Acuerdo de distribución aceptado correctamente.");
-  //   } catch (error) {
-  //     console.error("Error al aceptar el acuerdo:", error);
-  //     alert("No se pudo aceptar el acuerdo.");
-  //   }
-  // };
-
-  const rechazarPropuesta = async () => {
+const rechazarPropuesta = async () => {
   if (!propuestaRecibida) return;
 
-  const confirmar = window.confirm(
-    "¿Estás seguro de que querés rechazar esta propuesta?"
-  );
+  const confirmar = await Swal.fire({
+    icon: "warning",
+    title: "¿Rechazar propuesta?",
+    text: "¿Estás seguro de que querés rechazar esta propuesta?",
+    showCancelButton: true,
+    confirmButtonText: "Sí, rechazar",
+    cancelButtonText: "Cancelar",
+    confirmButtonColor: "#2c4192",
+    cancelButtonColor: "#777777",
+  });
 
-  if (!confirmar) return;
+  if (!confirmar.isConfirmed) return;
 
   try {
+    mostrarCarga("Rechazando propuesta...");
+
     const agreementRef = doc(
       db,
       "groups",
@@ -229,44 +237,20 @@ if (otroResponsable.linkedUid) {
       );
     }
 
-    alert("Propuesta rechazada.");
+    cerrarCarga();
+
+    await mostrarExito("Propuesta rechazada.");
   } catch (error) {
     console.error("Error al rechazar la propuesta:", error);
-    alert("No se pudo rechazar la propuesta.");
+
+    cerrarCarga();
+
+    await mostrarError("No se pudo rechazar la propuesta.");
   }
 };
 
-  // const rechazarPropuesta = async () => {
-  //   if (!propuestaRecibida) return;
 
-  //   const confirmar = window.confirm(
-  //     "¿Estás seguro de que querés rechazar esta propuesta?"
-  //   );
-
-  //   if (!confirmar) return;
-
-  //   try {
-  //     const agreementRef = doc(
-  //       db,
-  //       "groups",
-  //       groupId,
-  //       "expenseAgreements",
-  //       propuestaRecibida.id
-  //     );
-
-  //     await updateDoc(agreementRef, {
-  //       status: "rejected",
-  //       rejectedByUid: user.uid,
-  //       rejectedAt: serverTimestamp(),
-  //     });
-
-  //     alert("Propuesta rechazada.");
-  //   } catch (error) {
-  //     console.error("Error al rechazar la propuesta:", error);
-  //     alert("No se pudo rechazar la propuesta.");
-  //   }
-  // };
-
+ 
   const porcentajeResponsable = (responsableId) => {
     if (!acuerdoVigente) return null;
 
