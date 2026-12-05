@@ -963,9 +963,9 @@ const closeSchedule = async () => {
         </span>
 
         <span className="convivencia-menu-text">
-          <strong>Régimen vigente</strong>
-          <i className="fa-solid fa-chevron-right convivencia-menu-arrow"></i>
+          <strong>Régimen vigente</strong>          
           <small>Consultar organización actual</small>
+          <i className="fa-solid fa-chevron-right convivencia-menu-arrow"></i>
         </span>       
       </button>
 
@@ -996,8 +996,9 @@ const closeSchedule = async () => {
 
         <span className="convivencia-menu-text">
           <strong>Mis propuestas enviadas</strong>
-          <small>Consultar propuestas realizadas</small>
+          <small>Consultar mis propuestas</small>
         </span>
+        <i className="fa-solid fa-chevron-right convivencia-menu-arrow"></i>
       </button>
 
       <button
@@ -1013,6 +1014,7 @@ const closeSchedule = async () => {
           <strong>Regímenes pasados</strong>
           <small>Consultar acuerdos anteriores</small>
         </span>
+        <i className="fa-solid fa-chevron-right convivencia-menu-arrow"></i>
       </button>
 
     </div>
