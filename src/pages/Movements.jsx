@@ -423,7 +423,7 @@ return (
     className="convivencia-back-button"
     onClick={onBack}
   >
-    <span className="convivencia-back-icon">←</span>
+    <span className="convivencia-back-icon"><i class="fa-solid fa-circle-left"></i></span>
     <span>Volver</span>
   </button>
 </div>

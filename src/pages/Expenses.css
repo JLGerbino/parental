@@ -207,12 +207,12 @@
 }
 
 .expenses-movements-card-main strong {
-  font-size: 1rem;
+  font-size: 18px;
   font-weight: 600;
 }
 
 .expenses-movements-card-main small {
-  font-size: 0.85rem;
+  font-size: 14px;
   opacity: 0.75;
 }
 

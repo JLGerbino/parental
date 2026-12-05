@@ -963,7 +963,8 @@ const closeSchedule = async () => {
         </span>
 
         <span className="convivencia-menu-text">
-          <strong>Régimen vigente</strong>          
+          <strong>Régimen</strong>
+          <strong>vigente</strong>          
           <small>Consultar organización actual</small>
           <i className="fa-solid fa-chevron-right convivencia-menu-arrow"></i>
         </span>       
@@ -1040,7 +1041,7 @@ const closeSchedule = async () => {
       }
     }}
   >
-    <span className="convivencia-back-icon">←</span>
+    <span className="convivencia-back-icon"><i class="fa-solid fa-circle-left"></i></span>
     <span>Volver</span>
   </button>
 </div>
@@ -1252,7 +1253,7 @@ const closeSchedule = async () => {
     className="convivencia-back-button"
     onClick={() => setActiveSection("menu")}
   >
-    <span className="convivencia-back-icon">←</span>
+    <span className="convivencia-back-icon"><i class="fa-solid fa-circle-left"></i></span>
     <span>Volver</span>
   </button>
 </div>
@@ -1467,7 +1468,7 @@ const closeSchedule = async () => {
     className="convivencia-back-button"
     onClick={() => setActiveSection("menu")}
   >
-    <span className="convivencia-back-icon">←</span>
+    <span className="convivencia-back-icon"><i class="fa-solid fa-circle-left"></i></span>
     <span>Volver</span>
   </button>
 </div>
@@ -1511,7 +1512,7 @@ const closeSchedule = async () => {
     className="convivencia-back-button"
     onClick={() => setActiveSection("menu")}
   >
-    <span className="convivencia-back-icon">←</span>
+    <span className="convivencia-back-icon"><i class="fa-solid fa-circle-left"></i></span>
     <span>Volver</span>
   </button>
 </div>
@@ -1577,7 +1578,7 @@ const closeSchedule = async () => {
       setActiveSection("misPropuestas");
     }}
   >
-    <span className="convivencia-back-icon">←</span>
+    <span className="convivencia-back-icon"><i class="fa-solid fa-circle-left"></i></span>
     <span>Volver</span>
   </button>
 </div>
@@ -1762,7 +1763,7 @@ const closeSchedule = async () => {
     className="convivencia-back-button"
     onClick={() => setActiveSection("menu")}
   >
-    <span className="convivencia-back-icon">←</span>
+    <span className="convivencia-back-icon"><i class="fa-solid fa-circle-left"></i></span>
     <span>Volver</span>
   </button>
 </div>
