@@ -406,6 +406,21 @@ const rechazarPropuesta = async () => {
       </section>
 
       <section className="expenses-actions">
+<div className="expenses-movements-list">
+  <button
+    type="button"
+    className="expenses-movements-card"
+    onClick={() => onOpenMovements()}
+  >
+    <div className="expenses-movements-card-main">
+      <strong>Movimientos</strong>
+      <small>Consultar gastos y pagos registrados</small>
+    </div>
+
+    <i className="fa-solid fa-chevron-right"></i>
+  </button>
+</div>
+
   <button
     type="button"
     onClick={() => onOpenMovements("expense")}
@@ -420,12 +435,7 @@ const rechazarPropuesta = async () => {
     Registrar pago
   </button>
 
-  <button
-    type="button"
-    onClick={() => onOpenMovements()}
-  >
-    Ver movimientos
-  </button>
+  
 </section>
     </div>
   );

@@ -114,6 +114,7 @@
 
 .responsable-card.clickable:hover {
   transform: translateY(-3px);
+  background: #edf1fa;
 }
 
 .hijo-card {
@@ -123,6 +124,7 @@
 
 .hijo-card:hover {
   transform: translateY(-2px);
+  background: #edf1fa;
 }
 
 .hijo-card-main {

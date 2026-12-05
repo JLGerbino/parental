@@ -531,7 +531,7 @@ h2 {
   padding: 16px;
   border: 1px solid #e0e5ef;
   border-radius: 12px;
-  background: #f5f7fb;
+  background: rgb(223, 223, 220);
   box-shadow:  0 6px 10px #5C59C7;
   color: #283655;
   text-align: left;
@@ -548,7 +548,7 @@ h2 {
   min-height: 95px;
   flex-direction: row;
   align-items: center;
-  background: #eef1fa;
+  background: rgb(223, 223, 220);
   border-color: #dce3f5;
 }
 
@@ -560,7 +560,7 @@ h2 {
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  background: #e2e8f8;
+  background:#e2e8f8;
   color: #2c4192;
   font-size: 19px;
 }

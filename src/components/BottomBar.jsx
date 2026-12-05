@@ -16,7 +16,7 @@ const BottomBar = ({
     <div className="bottom-bar">
 
       <div
-        className={`bottom-icon ${activePage === "home" ? "active" : ""}`}
+        className={`icon-inicio bottom-icon ${activePage === "home" ? "active" : ""}`}
         onClick={() => navigate("home")}
       >
         <i className="fa-solid fa-house"></i>

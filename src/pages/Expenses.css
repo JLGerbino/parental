@@ -164,6 +164,64 @@
   cursor: not-allowed;
 }
 
+.expenses-movements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 8px; 
+}
+
+.expenses-actions .expenses-movements-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px;
+  box-sizing: border-box;
+
+  border: 1px solid #d8dfdf;
+  border-radius: 14px;
+  box-shadow: 0 6px 10px #5C59C7;
+
+  background: rgb(223, 223, 220);
+  color: #283655;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.expenses-actions .expenses-movements-card:hover {
+  transform: translateY(-2px);
+  background: #edf1fa;
+  opacity: 1;
+}
+
+.expenses-movements-card-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+
+.expenses-movements-card-main strong {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.expenses-movements-card-main small {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.expenses-movements-card > i {
+  
+  /*color: #2c4192;*/
+  flex-shrink: 0;
+}
+
 /* Adaptación a celulares */
 @media (max-width: 480px) {
   .expenses-page {

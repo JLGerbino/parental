@@ -424,7 +424,7 @@ return (
     onClick={onBack}
   >
     <span className="convivencia-back-icon">←</span>
-    <span>Volver1</span>
+    <span>Volver</span>
   </button>
 </div>
 

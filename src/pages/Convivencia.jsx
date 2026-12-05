@@ -1037,7 +1037,7 @@ const closeSchedule = async () => {
     }}
   >
     <span className="convivencia-back-icon">←</span>
-    <span>Volver1</span>
+    <span>Volver</span>
   </button>
 </div>
 
@@ -1249,7 +1249,7 @@ const closeSchedule = async () => {
     onClick={() => setActiveSection("menu")}
   >
     <span className="convivencia-back-icon">←</span>
-    <span>Volver1</span>
+    <span>Volver</span>
   </button>
 </div>
 
@@ -1464,7 +1464,7 @@ const closeSchedule = async () => {
     onClick={() => setActiveSection("menu")}
   >
     <span className="convivencia-back-icon">←</span>
-    <span>Volver1</span>
+    <span>Volver</span>
   </button>
 </div>
 
@@ -1508,7 +1508,7 @@ const closeSchedule = async () => {
     onClick={() => setActiveSection("menu")}
   >
     <span className="convivencia-back-icon">←</span>
-    <span>Volver1</span>
+    <span>Volver</span>
   </button>
 </div>
 
@@ -1574,7 +1574,7 @@ const closeSchedule = async () => {
     }}
   >
     <span className="convivencia-back-icon">←</span>
-    <span>Volver1</span>
+    <span>Volver</span>
   </button>
 </div>
 
@@ -1759,7 +1759,7 @@ const closeSchedule = async () => {
     onClick={() => setActiveSection("menu")}
   >
     <span className="convivencia-back-icon">←</span>
-    <span>Volver1</span>
+    <span>Volver</span>
   </button>
 </div>
 
