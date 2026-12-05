@@ -184,6 +184,8 @@ const Convivencia = ({
   const [activeRegimeWeek, setActiveRegimeWeek] = useState(1);
   const [selectedProposalDay, setSelectedProposalDay] = useState(null);
   const [activeSection, setActiveSection] = useState("menu");
+  console.log("Sección activa de Convivencia:", activeSection);
+console.log("Sección inicial recibida:", initialSection);
   const [selectedRegimeId, setSelectedRegimeId] = useState(null);
   const [regimeOrigin, setRegimeOrigin] = useState(null);
   const [withdrawingProposalId, setWithdrawingProposalId] = useState(null);
@@ -300,9 +302,10 @@ useEffect(() => {
 }, [groupId, user?.uid, responsableVinculado?.id]);
 
 useEffect(() => {
-  setActiveSection(initialSection);
+  if (initialSection) {
+    setActiveSection(initialSection);
+  }
 }, [initialSection]);
-
 
 useEffect(() => {
   if (!groupId || !user?.uid || !responsableVinculado?.id) {
@@ -923,52 +926,94 @@ const closeSchedule = async () => {
 
   return (
     <div className="convivencia-container">
+{activeSection === "menu" && (
+  <div className="convivencia-menu">
+    <h2>Convivencia</h2>
 
-      {activeSection === "menu" && (
-        <div>
-          <h2>Convivencia</h2>
-  <div className="convivencia-form">    
-    <p>Organizá los tiempos de convivencia de tus hijos.</p>
+    <p className="convivencia-menu-description">
+      Organizá los tiempos de convivencia de tus hijos.
+    </p>
 
     <button
       type="button"
-      className="convivencia-main-button"
+      className="convivencia-menu-card convivencia-menu-featured"
       onClick={() => setActiveSection("planificar")}
     >
-      Planificar convivencia
+      <span className="convivencia-menu-icon">
+        <i className="fa-solid fa-calendar-plus"></i>
+      </span>
+
+      <span className="convivencia-menu-text">
+        <strong>Planificar convivencia</strong>
+        <small>Crear una nueva propuesta de organización</small>
+      </span>
+
+      <i className="fa-solid fa-chevron-right convivencia-menu-arrow"></i>
     </button>
 
-    <button
-      type="button"
-      className="convivencia-main-button"
-      onClick={() => setActiveSection("vigente")}
-    >
-      Régimen vigente
-    </button>
+    <div className="convivencia-menu-grid">
 
-    <button
-      type="button"
-      className="convivencia-main-button"
-      onClick={() => setActiveSection("aprobados")}
-    >
-      Regímenes aprobados
-    </button>
+      <button
+        type="button"
+        className="convivencia-menu-card"
+        onClick={() => setActiveSection("vigente")}
+      >
+        <span className="convivencia-menu-icon">
+          <i className="fa-solid fa-calendar-check"></i>
+        </span>
 
-    <button
-  className="convivencia-main-button"
-  onClick={() => setActiveSection("misPropuestas")}
->
-  Mis propuestas enviadas
-</button>
+        <span className="convivencia-menu-text">
+          <strong>Régimen vigente</strong>
+          <small>Consultar organización actual</small>
+        </span>
+      </button>
 
-    <button
-      type="button"
-      className="convivencia-main-button"
-      onClick={() => setActiveSection("pasados")}
-    >
-      Regímenes pasados
-    </button>
-  </div>
+      <button
+        type="button"
+        className="convivencia-menu-card"
+        onClick={() => setActiveSection("aprobados")}
+      >
+        <span className="convivencia-menu-icon">
+          <i className="fa-solid fa-clipboard-check"></i>
+        </span>
+
+        <span className="convivencia-menu-text">
+          <strong>Regímenes aprobados</strong>
+          <small>Consultar acuerdos aceptados</small>
+        </span>
+      </button>
+
+      <button
+        type="button"
+        className="convivencia-menu-card"
+        onClick={() => setActiveSection("misPropuestas")}
+      >
+        <span className="convivencia-menu-icon">
+          <i className="fa-solid fa-paper-plane"></i>
+        </span>
+
+        <span className="convivencia-menu-text">
+          <strong>Mis propuestas enviadas</strong>
+          <small>Consultar propuestas realizadas</small>
+        </span>
+      </button>
+
+      <button
+        type="button"
+        className="convivencia-menu-card"
+        onClick={() => setActiveSection("pasados")}
+      >
+        <span className="convivencia-menu-icon">
+          <i className="fa-solid fa-clock-rotate-left"></i>
+        </span>
+
+        <span className="convivencia-menu-text">
+          <strong>Regímenes pasados</strong>
+          <small>Consultar acuerdos anteriores</small>
+        </span>
+      </button>
+
+    </div>
   </div>
 )}
 
@@ -977,28 +1022,30 @@ const closeSchedule = async () => {
 {(activeSection === "vigente" ||
   activeSection === "detalleRegimen") && (
   <div className="convivencia-form">
-    <div className="d-flex justify-content-between align-items-center">
-      <h2>
+    <div className="convivencia-back-container">
+  <button
+    type="button"
+    className="convivencia-back-button"
+    onClick={() => {
+      if (activeSection === "detalleRegimen") {
+        setSelectedRegimeId(null);
+        setActiveSection(regimeOrigin || "aprobados");
+        setRegimeOrigin(null);
+      } else {
+        setActiveSection("menu");
+      }
+    }}
+  >
+    <span className="convivencia-back-icon">←</span>
+    <span>Volver1</span>
+  </button>
+</div>
+
+<h2>
   {activeSection === "detalleRegimen"
     ? "Detalle del régimen"
     : "Régimen vigente"}
 </h2>
-      <button
-        type="button"
-        className="btn btn-outline-secondary"
-        onClick={() => {
-  if (activeSection === "detalleRegimen") {
-    setSelectedRegimeId(null);
-    setActiveSection(regimeOrigin || "aprobados");
-    setRegimeOrigin(null);
-  } else {
-    setActiveSection("menu");
-  }
-}}
-      >
-        Volver
-      </button>
-    </div>
 
   {loadingRegime ? (
     <p>Cargando régimen vigente...</p>
@@ -1111,54 +1158,7 @@ const closeSchedule = async () => {
   </>
 )}
 
-      {/* {currentRegime.weeks.map((week) => (
-        <div
-          key={week.id}
-          className="convivencia-proposal-week"
-        >
-          <h4>
-            Semana {week.id} — {formatDate(week.startDate)}
-          </h4>
-
-          {week.days
-            .filter(
-              (day) =>
-                day.date >= currentRegime.startDate &&
-                day.date <= currentRegime.endDate
-            )
-            .map((day) => (
-              <div
-                key={day.date}
-                className="convivencia-proposal-day"
-              >
-                <strong>
-                  {getDayName(day.date)} {formatDate(day.date)}
-                </strong>
-
-                {day.periods.map((period, index) => {
-                  const responsible = responsables.find(
-                    (item) => item.id === period.responsibleId
-                  );
-
-                  return (
-                    <p
-                      key={index}
-                      style={{
-                        borderLeft: `4px solid ${getResponsibleColor(
-                          period.responsibleId
-                        )}`,
-                        paddingLeft: "8px",
-                      }}
-                    >
-                      {period.start} a {period.end} —{" "}
-                      {responsible?.nombre || "Responsable no identificado"}
-                    </p>
-                  );
-                })}
-              </div>
-            ))}
-        </div>
-      ))} */}
+      
     </>
   ) : (
     <p className="convivencia-help">
@@ -1242,6 +1242,18 @@ const closeSchedule = async () => {
 
 {activeSection === "planificar" && (
   <>
+  <div className="convivencia-back-container">
+  <button
+    type="button"
+    className="convivencia-back-button"
+    onClick={() => setActiveSection("menu")}
+  >
+    <span className="convivencia-back-icon">←</span>
+    <span>Volver1</span>
+  </button>
+</div>
+
+<h2>Planificar convivencia</h2>
       {loadingProposals ? (
   <p>Cargando propuestas...</p>
 ) : proposals.length > 0 ? (
@@ -1445,17 +1457,18 @@ const closeSchedule = async () => {
 
 {activeSection === "aprobados" && (
   <div className="convivencia-form">
-    <div className="d-flex justify-content-between align-items-center">
-      <h2>Regímenes aprobados</h2>
+    <div className="convivencia-back-container">
+  <button
+    type="button"
+    className="convivencia-back-button"
+    onClick={() => setActiveSection("menu")}
+  >
+    <span className="convivencia-back-icon">←</span>
+    <span>Volver1</span>
+  </button>
+</div>
 
-      <button
-        type="button"
-        className="btn btn-outline-secondary"
-        onClick={() => setActiveSection("menu")}
-      >
-        Volver
-      </button>
-    </div>
+<h2>Regímenes aprobados</h2>
 
     {approvedRegimes.length === 0 ? (
       <p>No hay regímenes aprobados pendientes de comenzar.</p>
@@ -1488,19 +1501,18 @@ const closeSchedule = async () => {
 
 {activeSection === "misPropuestas" && (
   <div className="convivencia-form">
-    <div className="d-flex justify-content-between align-items-center mb-3">
-      <h2>Mis propuestas enviadas</h2>
+    <div className="convivencia-back-container">
+  <button
+    type="button"
+    className="convivencia-back-button"
+    onClick={() => setActiveSection("menu")}
+  >
+    <span className="convivencia-back-icon">←</span>
+    <span>Volver1</span>
+  </button>
+</div>
 
-      <button
-        className="btn btn-secondary"
-        onClick={() => {
-          setSelectedSentProposal(null);
-          setActiveSection("menu");
-        }}
-      >
-      Volver
-      </button>
-    </div>
+<h2>Mis propuestas enviadas</h2>    
 
     {loadingMyProposals ? (
       <p>Cargando tus propuestas...</p>
@@ -1551,21 +1563,22 @@ const closeSchedule = async () => {
 {activeSection === "detallePropuestaEnviada" &&
   selectedSentProposal && (
     <div className="convivencia-form">
-      <div className="d-flex justify-content-between align-items-center">
-        <h2>Detalle de mi propuesta</h2>
+      <div className="convivencia-back-container">
+  <button
+    type="button"
+    className="convivencia-back-button"
+    onClick={() => {
+      setSelectedSentProposal(null);
+      setSelectedSentProposalDay(null);
+      setActiveSection("misPropuestas");
+    }}
+  >
+    <span className="convivencia-back-icon">←</span>
+    <span>Volver1</span>
+  </button>
+</div>
 
-        <button
-          type="button"
-          className="btn btn-outline-secondary"
-          onClick={() => {
-            setSelectedSentProposal(null);
-            setSelectedSentProposalDay(null);
-            setActiveSection("misPropuestas");
-          }}
-        >
-          Volver
-        </button>
-      </div>
+<h2>Detalle de mi propuesta</h2>
 
       <p>
         <strong>Estado:</strong>{" "}
@@ -1739,17 +1752,18 @@ const closeSchedule = async () => {
 {/* Pantalla regimenes pasados */}
 {activeSection === "pasados" && (
   <div className="convivencia-form">
-    <div className="d-flex justify-content-between align-items-center">
-      <h2>Regímenes pasados</h2>
+    <div className="convivencia-back-container">
+  <button
+    type="button"
+    className="convivencia-back-button"
+    onClick={() => setActiveSection("menu")}
+  >
+    <span className="convivencia-back-icon">←</span>
+    <span>Volver1</span>
+  </button>
+</div>
 
-      <button
-        type="button"
-        className="btn btn-outline-secondary"
-        onClick={() => setActiveSection("menu")}
-      >
-        Volver
-      </button>
-    </div>
+<h2>Regímenes pasados</h2>
 
     {pastRegimes.length === 0 ? (
       <p>No hay regímenes anteriores.</p>
@@ -1785,16 +1799,7 @@ const closeSchedule = async () => {
 
       {activeSection === "planificar" && (
   <>
-    <div className="d-flex justify-content-between align-items-center">
-      <h2>Planificar convivencia</h2>
-      <button
-        type="button"
-        className="btn btn-outline-secondary"
-        onClick={() => setActiveSection("menu")}
-      >
-        Volver
-      </button>
-    </div>
+ 
 
     <div className="convivencia-form">
 

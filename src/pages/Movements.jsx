@@ -417,11 +417,18 @@ const resolverPago = async (pago, decision) => {
   
 return (
   <div className="movements-page">
-    <button type="button" onClick={onBack}>
-      ← Volver a Gastos
-    </button>
+   <div className="convivencia-back-container">
+  <button
+    type="button"
+    className="convivencia-back-button"
+    onClick={onBack}
+  >
+    <span className="convivencia-back-icon">←</span>
+    <span>Volver1</span>
+  </button>
+</div>
 
-    <h2>Movimientos</h2>
+<h2>Movimientos</h2>
 
     <section className="movements-actions">
       <button
@@ -643,13 +650,13 @@ return (
               </strong>
 
               <p>
-                Pagado por: {movimiento.responsableNombre || "Responsable"}
+                Pagó: {movimiento.responsableNombre || "Responsable"}
               </p>
 
               <p>
                 {movimiento.tipo === "exclusivo"
-                  ? "Gasto exclusivo"
-                  : "Gasto compartido"}
+                  ? "Exclusivo"
+                  : "Compartido"}
               </p>
             </div>
 

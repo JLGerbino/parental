@@ -61,12 +61,10 @@ function App() {
   const [responsibleError, setResponsibleError] = useState("");
   const [selectedChild, setSelectedChild] = useState(null);
   const [selectedAgendaEventId, setSelectedAgendaEventId] = useState(null);
+  const [convivenciaInitialSection, setConvivenciaInitialSection] = useState(null);
   const [upcomingAgendaCount, setUpcomingAgendaCount] = useState(0);
-  const [convivenciaInitialSection, setConvivenciaInitialSection] = useState("menu");
-
-  const [loading, setLoading] = useState(false);
-  const [isAdminMode, setIsAdminMode] = useState(false);
   const [user, setUser] = useState(null);
+  const [groupLoading, setGroupLoading] = useState(true);
   const [group, setGroup] = useState(null);
   const [groupCode, setGroupCode] = useState("");
   const [people, setPeople] = useState([]);
@@ -146,15 +144,32 @@ useEffect(() => {
 
   // Traer grupo en tiempo real
 useEffect(() => {
-  if (!groupId || !user?.uid) return;
-console.log("Iniciando listener del grupo:", {
-  groupId,
-  uid: user?.uid,
-});
+  if (!groupId) {
+  setGroupLoading(false);
+  return;
+}
+
+if (!user?.uid) {
+  setGroupLoading(true);
+  return;
+}
+
+  setGroupLoading(true);
+
+  console.log("Iniciando listener del grupo:", {
+    groupId,
+    uid: user.uid,
+  });
+
   const unsub = onSnapshot(
-    
     doc(db, "groups", groupId),
     (snap) => {
+      console.log("Resultado del listener:", {
+        existe: snap.exists(),
+        groupId: snap.id,
+        datos: snap.data(),
+      });
+
       if (snap.exists()) {
         const data = snap.data();
 
@@ -166,48 +181,41 @@ console.log("Iniciando listener del grupo:", {
 
         setGroupName(data.name || "");
         setGroupCode(data.code || "");
+
+        console.log("Grupo cargado correctamente en App.jsx");
+      } else {
+        setGroup(null);
+  setGroupName("");
+  setGroupCode("");
+  setGroupId(null);
+  setPeople([]);
+  setExpenses([]);
+  setPayments([]);
+  setDebts([]);
+  setResponsableVinculado(null);
+  setResponsables([]);
+
+  localStorage.removeItem("groupId");
+  localStorage.removeItem("groupName");
       }
+
+      setGroupLoading(false);
     },
     (error) => {
       console.error("Error al escuchar el grupo:", {
         code: error.code,
         message: error.message,
         groupId,
-        uid: user?.uid,
+        uid: user.uid,
       });
+
+      setGroupLoading(false);
     }
   );
 
   return () => unsub();
 }, [groupId, user?.uid]);
-
-
-
-  // traer grupo en tiempo real
-  // useEffect(() => {
-  //   if (!groupId) return;
-
-  //   const unsub = onSnapshot(
-  //     doc(db, "groups", groupId),
-  //     (snap) => {
-  //       if (snap.exists()) {
-  //         const data = snap.data();
-
-  //         setGroup({
-  //           id: snap.id,
-  //           ...data,
-  //           status: data.status || "open",
-  //         });
-
-  //         setGroupName(data.name || "");
-  //         setGroupCode(data.code || "");
-  //       }
-  //     }
-  //   );
-
-  //   return () => unsub();
-  // }, [groupId]);
-
+  
 
 
   //Borra grupo
@@ -276,6 +284,18 @@ console.log("Iniciando listener del grupo:", {
       }
 
       await deleteDoc(doc(db, "groups", groupId));
+localStorage.removeItem("groupId");
+localStorage.removeItem("groupName");
+
+setGroupId(null);
+setGroupName("");
+setGroupCode("");
+setGroup(null);
+setPeople([]);
+setExpenses([]);
+setPayments([]);
+setDebts([]);
+
 
       await Swal.fire({
         title: t("grupoEliminado"),
@@ -423,13 +443,20 @@ console.log("Iniciando listener del grupo:", {
     return unsub;
   }, [groupId]);
 
+
   // Ver responsables en tiempo real
 useEffect(() => {
   if (!groupId || !user?.uid) {
     setResponsables([]);
     setResponsablesLoaded(false);
+    setResponsableVinculado(null);
+    setIdentificandoResponsable(true);
     return;
   }
+
+  setResponsablesLoaded(false);
+  setResponsableVinculado(null);
+  setIdentificandoResponsable(true);
 
   const unsub = onSnapshot(
     collection(db, "groups", groupId, "responsables"),
@@ -441,11 +468,37 @@ useEffect(() => {
     },
     (error) => {
       console.error("Error al cargar responsables:", error);
+      setResponsablesLoaded(false);
+      setIdentificandoResponsable(false);
     }
   );
 
   return unsub;
 }, [groupId, user?.uid]);
+
+  // Ver responsables en tiempo real
+// useEffect(() => {
+//   if (!groupId || !user?.uid) {
+//     setResponsables([]);
+//     setResponsablesLoaded(false);
+//     return;
+//   }
+
+//   const unsub = onSnapshot(
+//     collection(db, "groups", groupId, "responsables"),
+//     (snap) => {
+//       setResponsables(
+//         snap.docs.map(d => ({ id: d.id, ...d.data() }))
+//       );
+//       setResponsablesLoaded(true);
+//     },
+//     (error) => {
+//       console.error("Error al cargar responsables:", error);
+//     }
+//   );
+
+//   return unsub;
+// }, [groupId, user?.uid]);
 
 
 // Acuerdos de porcentajes de gastos en tiempo real
@@ -879,9 +932,16 @@ useEffect(() => {
     });
 
     localStorage.removeItem("groupId");
-    setGroupId(null);
-    setPeople([]);
-    setExpenses([]);
+localStorage.removeItem("groupName");
+
+setGroupId(null);
+setGroupName("");
+setGroupCode("");
+setGroup(null);
+setPeople([]);
+setExpenses([]);
+setPayments([]);
+setDebts([]);
 
     Swal.fire({
       title: t("salisteGrupo"),
@@ -1086,8 +1146,26 @@ const handleBackFromChild = () => {
     );
   }
 
-  // Esperar a que Firebase y los responsables estén cargados
-if (!user?.uid || identificandoResponsable) {
+ // Esperar a que Firebase autentique al usuario
+if (!user?.uid) {
+  return (
+    <div className="app">
+      <p>Cargando...</p>
+    </div>
+  );
+}
+
+// Esperar a que el grupo termine de cargarse
+if (groupLoading) {
+  return (
+    <div className="app">
+      <p>Recuperando tu grupo...</p>
+    </div>
+  );
+}
+
+// Esperar a que los responsables estén cargados e identificados
+if (!responsablesLoaded || identificandoResponsable) {
   return (
     <div className="app">
       <p>Cargando...</p>

@@ -490,8 +490,18 @@ const pastEvents = events.filter(
         Agregá el primero usando el botón «Agregar evento».
       </small>
     </div>
-  ) : showPastEvents ? (
+  ) : showPastEvents ? (    
     <section className="agenda-section agenda-past-section">
+      <div className="convivencia-back-container">
+  <button
+    type="button"
+    className="convivencia-back-button"
+    onClick={() => setShowPastEvents(false)}
+  >
+    <span className="convivencia-back-icon">←</span>
+    <span>Volver</span>
+  </button>
+</div>
       <h3 className="pasados">Eventos pasados</h3>
 
       {pastEvents.length === 0 ? (
@@ -510,14 +520,7 @@ const pastEvents = events.filter(
         ))
       )}
 
-      <button
-        type="button"
-        className="agenda-button agenda-button-secondary"
-        onClick={() => setShowPastEvents(false)}
-      >
-        <i className="fa-solid fa-arrow-left"></i>
-        Volver a la agenda
-      </button>
+      
     </section>
   ) : (
     <section className="agenda-section">

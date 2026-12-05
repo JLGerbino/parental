@@ -61,13 +61,13 @@ const SettingsMenu = ({
         <small>Salir del grupo</small>
       </div>
 
-      <div
+      {/* <div
         className="bottom-icon bottom-icon-inline"
         onClick={onDeleteGroup}
       >
         <i className="fa-solid fa-trash-arrow-up"></i>
         <small>Eliminar grupo</small>
-      </div>
+      </div> */}
 
       <div
         className="bottom-icon bottom-icon-inline"

@@ -159,10 +159,10 @@ async function handleViewNotification(notification) {
       <header className="notifications-header">
         <div>
           <h2>Notificaciones</h2>
-          <p>Avisos sobre la actividad y los cambios de la organización familiar.</p>
+          <p>Avisos sobre actividad y cambios de agenda.</p>
         </div>
-
-        <span className="notifications-count">
+{/* notifications-count */}
+        <span className="agenda-count">
           {unreadCount} sin leer
         </span>
       </header>

@@ -84,55 +84,6 @@ useEffect(() => {
     active = false;
   };
 }, [groupId, user?.uid]);
-//   useEffect(() => {
-//     if (!groupId || !user?.uid) return;
-
-//     let active = true;
-//     const profileRef = doc(
-//       db,
-//       "groups",
-//       groupId,
-//       "chatProfiles",
-//       user.uid
-//     );
-
-//     setLoadingProfile(true);
-//     setSavedName("");
-//     setName("");
-//     lastReadAtRef.current = 0;
-// initialScrollDoneRef.current = false;
-// setInitialTargetId(null);
-
-//     getDoc(profileRef)
-//       .then((snapshot) => {
-//         if (!active) return;
-
-//         if (snapshot.exists()) {
-//   const profileData = snapshot.data();
-//   const profileName = profileData.name || "";
-
-//   lastReadAtRef.current =
-//     profileData.lastReadAt?.toMillis?.() || 0;
-
-//   setSavedName(profileName);
-//   setName(profileName);
-// } else {
-//   lastReadAtRef.current = 0;
-// }
-      
-//        })
-//       .catch((err) => {
-//         console.error("Error al cargar el perfil del chat:", err);
-//         if (active) setError("No se pudo cargar tu perfil.");
-//       })
-//       .finally(() => {
-//         if (active) setLoadingProfile(false);
-//       });
-
-//     return () => {
-//       active = false;
-//     };
-//   }, [groupId, user?.uid]);
   
 
   // Escuchar mensajes en tiempo real
@@ -486,8 +437,8 @@ if (!savedName || !selectedResponsibleId) {
         </div>
 
         <div>
-          <h2>Chat familiar</h2>
-          <p>Chat de {savedName}</p>
+          <h3>Chat de {savedName}</h3>
+          
         </div>
       </header>
 
