@@ -29,6 +29,24 @@
   margin-bottom: 14px;
 }
 
+.add-responsible-button{
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #CE3F5F;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.add-responsible-button:hover{
+  background: #e99aab;
+}
+
+
 .responsables-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -38,16 +56,32 @@
 
 .responsable-card {
   padding: 18px 12px;
+  background:#DCE4F8;
   /*border: 5px solid #5C59C7;*/  
   border-radius: 14px;
   box-shadow: 0 6px 10px #5C59C7;
   text-align: center;
+  color: #243B82;
+  font-size: 18px;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-.responsable-card > i {
-  font-size: 28px;
+/* .responsable-card > i {
+  font-size: 24px;
   margin-bottom: 8px;
+  
+} */
+.user{
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.arrow{ 
+  font-size: 14px; 
+  margin-left: auto;
+  color: #2c4192;
+  flex-shrink: 0;
 }
 
 .responsable-card h3 {
@@ -78,8 +112,10 @@
   border: 1px solid #d8dfdf;
   box-shadow: 0 6px 10px #5C59C7;
   border-radius: 14px;
-  background: transparent;
-  color: inherit;
+  background: #DCE4F8;
+  /*background: transparent;*/
+  /*color: inherit;*/
+  color: #243B82;
   font: inherit;
   text-align: center;
   cursor: pointer;
@@ -112,9 +148,10 @@
   cursor: pointer;
 }
 
-.responsable-card.clickable:hover {
-  transform: translateY(-3px);
-  background: #edf1fa;
+.responsable-card.clickable:hover { 
+  background: #C9D5F2;
+  transform: translateY(-2px);
+  opacity: 1;
 }
 
 .hijo-card {
@@ -123,8 +160,9 @@
 }
 
 .hijo-card:hover {
+  background: #C9D5F2;
   transform: translateY(-2px);
-  background: #edf1fa;
+  opacity: 1;
 }
 
 .hijo-card-main {

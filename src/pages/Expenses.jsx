@@ -287,6 +287,39 @@ const rechazarPropuesta = async () => {
         </div>
       </section>
 
+
+      <section className="expenses-summary">
+        <h3>Saldo acumulado</h3>
+
+        <p>
+          Total de gastos compartidos:{" "}
+          <strong>
+            ${resultado.totalGastosCompartidos.toLocaleString("es-AR")}
+          </strong>
+        </p>
+
+        {resultado.deudas.length === 0 ? (
+          <p>Están al día. No hay deudas pendientes.</p>
+        ) : (
+          resultado.deudas.map((deuda, index) => (
+            <article className="expense-debt-card" key={index}>
+              <strong>{deuda.from}</strong>
+              <span>debe</span>
+              <strong>
+                ${deuda.amount.toLocaleString("es-AR")}
+              </strong>
+              <span>a</span>
+              <strong>{deuda.to}</strong>
+            </article>
+          ))
+        )}
+      </section>
+
+
+
+
+
+
       <section className="expense-agreement">
         <h3>Acuerdo de distribución</h3>
 
@@ -378,33 +411,7 @@ const rechazarPropuesta = async () => {
         )}
       </section>
 
-      <section className="expenses-summary">
-        <h3>Saldo acumulado</h3>
-
-        <p>
-          Total de gastos compartidos:{" "}
-          <strong>
-            ${resultado.totalGastosCompartidos.toLocaleString("es-AR")}
-          </strong>
-        </p>
-
-        {resultado.deudas.length === 0 ? (
-          <p>Están al día. No hay deudas pendientes.</p>
-        ) : (
-          resultado.deudas.map((deuda, index) => (
-            <article className="expense-debt-card" key={index}>
-              <strong>{deuda.from}</strong>
-              <span>debe</span>
-              <strong>
-                ${deuda.amount.toLocaleString("es-AR")}
-              </strong>
-              <span>a</span>
-              <strong>{deuda.to}</strong>
-            </article>
-          ))
-        )}
-      </section>
-
+      
       <section className="expenses-actions">
 <div className="expenses-movements-list">
   <button

@@ -244,6 +244,37 @@
   cursor: pointer;
 }
 
+/* Resumen del saldo */
+.movements-summary {
+  padding: 18px;
+  margin-bottom: 28px;
+  border-radius: 14px;
+  box-shadow: 0 6px 10px #5C59C7;
+}
+
+.movements-summary h3 {
+  margin: 0 0 14px;
+}
+
+.movements-summary > p {
+  margin: 12px 0 18px;
+}
+
+.movements-debt-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 14px;
+  margin-top: 12px;
+  border: 1px solid #d8dfdf;
+  border-radius: 12px;
+}
+
+.movements-debt-card strong:nth-of-type(2) {
+  color: #269181;
+}
+
 @media (max-width: 480px) {
   .expense-modal {
     padding: 18px;

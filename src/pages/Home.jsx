@@ -249,9 +249,10 @@ function Home({
           }
         }}
       >
-        <i className="fa-solid fa-user"></i>
+        <i className="fa-solid fa-user user"></i>
         <h3>{responsable.nombre}</h3>
         <p>{responsable.parentesco}</p>
+        <i className="fa-solid fa-chevron-right arrow"></i>
       </article>
     ))}
   </div>
@@ -273,7 +274,7 @@ function Home({
       
 
       <section className="home-section">
-  <h2>Hijos</h2>
+  <h2>Hij@s</h2>
 
   <div className="hijos-list">
     {hijos.map((hijo) => (
@@ -291,7 +292,7 @@ function Home({
           </small>
         </div>
 
-        <i className="fa-solid fa-chevron-right"></i>
+        <i className="fa-solid fa-chevron-right arrow"></i>
       </article>
     ))}
   </div>
@@ -307,7 +308,7 @@ function Home({
       onClick={handleAddChild}
       disabled={saving}
     >
-      <i className="fa-solid fa-user-plus"></i> Hijo/a</button>
+      <i className="fa-solid fa-user-plus"></i> Hij@</button>
   )}
 </section>
       

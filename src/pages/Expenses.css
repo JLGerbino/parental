@@ -171,7 +171,63 @@
   margin-bottom: 8px; 
 }
 
+/* Card de acción: Movimientos */
 .expenses-actions .expenses-movements-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px;
+  box-sizing: border-box;
+
+  border: 1px solid #cbd5ed;
+  border-radius: 14px;
+  box-shadow: 0 6px 10px #5C59C7;
+
+  background: #DCE4F8;
+  color: #243B82;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.expenses-actions .expenses-movements-card:hover {
+  background: #C9D5F2;
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.expenses-movements-card-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+
+.expenses-movements-card-main strong {
+  color: #243B82;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.expenses-movements-card-main small {
+  color: #354B85;
+  font-size: 14px;
+}
+
+.expenses-actions .expenses-movements-card > i {
+  color: #243B82;
+  flex-shrink: 0;
+}
+
+/**/
+
+/* .expenses-actions .expenses-movements-card {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -218,9 +274,9 @@
 
 .expenses-movements-card > i {
   
-  /*color: #2c4192;*/
+  color: #2c4192;
   flex-shrink: 0;
-}
+} */
 
 /* Adaptación a celulares */
 @media (max-width: 480px) {
