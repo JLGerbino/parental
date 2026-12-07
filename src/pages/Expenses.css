@@ -38,6 +38,7 @@
   border-radius: 14px;
   box-shadow: 0 6px 10px #5C59C7;
   text-align: center;
+  background: #E5E7EB;
   min-width: 0;
 }
 
@@ -47,9 +48,9 @@
 }
 
 .expenses-responsable-card strong {
-  display: block;
-  color: #269181;
-  font-size: 1.6rem;
+  display: block;  
+  color: #CE3F5F;
+  font-size: 5px;
 }
 
 /* Acuerdo de distribución */
@@ -104,6 +105,7 @@
 .expenses-summary {
   padding: 18px;
   border-radius: 14px;
+  background: #E5E7EB;
   box-shadow: 0 6px 10px #5C59C7;
 }
 
@@ -118,7 +120,7 @@
   gap: 6px;
   padding: 14px;
   margin-top: 12px;
-  border: 1px solid #d8dfdf;
+  border: 1px solid #d8dfdf;  
   border-radius: 12px;
 }
 
@@ -136,7 +138,8 @@
   padding: 14px;
   border: none;
   border-radius: 12px;
-  background: #269181;
+  /*background: #269181;*/
+  background: #CE3F5F;
   color: white;
   font-size: 16px;
   font-weight: 600;
@@ -145,7 +148,12 @@
 }
 
 .expenses-actions button:hover {
-  opacity: 0.9;
+  background: #e99aab;
+  /*opacity: 0.9;*/
+}
+
+.expense-agreement{
+  background: #E5E7EB;
 }
 
 .expense-agreement button {
@@ -153,10 +161,15 @@
   margin: 6px 6px 6px 0;
   border: none;
   border-radius: 9px;
-  background: #269181;
+  background: #CE3F5F;
+  /*background: #269181;*/
   color: white;
   font-weight: 600;
   cursor: pointer;
+}
+
+.expense-agreement button:hover{
+  background: #e99aab;
 }
 
 .agreement-form button:disabled {
@@ -297,7 +310,7 @@
   }
 
   .expenses-responsable-card strong {
-    font-size: 1.4rem;
+    font-size: 22px;
   }
 
   .expense-agreement,

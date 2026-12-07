@@ -129,7 +129,8 @@
 .chat-sender {
   display: block;
   margin-bottom: 4px;
-  color: #23786d;
+  color: #CE3F5F;
+  /*color: #23786d;*/
   font-size: 12px;
   font-weight: 700;
 }
@@ -165,10 +166,15 @@
   height: 44px;
   border: none;
   border-radius: 50%;
-  background: #269181;
+  background: #CE3F5F;
+  /*background: #269181;*/
   color: #fff;
   font-size: 16px;
   cursor: pointer;
+}
+
+.chat-compose button:hover{
+  background: #e99aab;
 }
 
 .chat-empty {

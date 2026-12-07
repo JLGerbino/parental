@@ -280,7 +280,7 @@ const rechazarPropuesta = async () => {
               <strong>
                 {porcentajeResponsable(responsable.id) !== null
                   ? `${porcentajeResponsable(responsable.id)}%`
-                  : "Por definir"}
+                  : "A definir"}
               </strong>
             </article>
           ))}
