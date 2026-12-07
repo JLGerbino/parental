@@ -293,8 +293,12 @@ h2 {
 }
 
 .convivencia-main-button {
-  background: #269181;
+  background: #CE3F5F;
   color: white;
+}
+
+.convivencia-main-button:hover{
+  background: #e99aab;
 }
 
 .convivencia-add-week {

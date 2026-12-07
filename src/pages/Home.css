@@ -133,6 +133,23 @@
   font-size: 24px;
 }
 
+.editar{
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #CE3F5F;              
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.editar:hover{
+  background: #e99aab;
+}
+
 @media (max-width: 380px) {
   .responsables-grid {
     grid-template-columns: 1fr;

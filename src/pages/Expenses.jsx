@@ -419,10 +419,15 @@ const rechazarPropuesta = async () => {
     className="expenses-movements-card"
     onClick={() => onOpenMovements()}
   >
-    <div className="expenses-movements-card-main">
-      <strong>Movimientos</strong>
-      <small>Consultar gastos y pagos registrados</small>
-    </div>
+    <span className="convivencia-menu-icon">
+        <i className="fa-solid fa-calendar-plus"></i>
+      </span>
+
+      <span className="convivencia-menu-text">
+        <strong>Movimientos</strong>
+        <small>Consultar gastos y pagos registrados</small>
+      </span>
+    
 
     <i className="fa-solid fa-chevron-right"></i>
   </button>

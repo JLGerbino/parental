@@ -151,9 +151,9 @@ function ChildProfile({ hijo, onBack, canEdit, onEdit, onEditChild }) {
         
 
         {canEdit && (
-          <button type="button" onClick={() => handleEditChild(hijo)}>
+          <button className="editar" type="button" onClick={() => handleEditChild(hijo)}>
             <i className="fa-solid fa-pen"></i>
-             <span> Editar datos</span>
+             <span> Editar</span>
           </button>
         )}
       </section>
