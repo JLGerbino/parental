@@ -420,16 +420,14 @@ const rechazarPropuesta = async () => {
     onClick={() => onOpenMovements()}
   >
     <span className="convivencia-menu-icon">
-        <i className="fa-solid fa-calendar-plus"></i>
+        <i className="fa-solid fa-receipt"></i>
       </span>
 
       <span className="convivencia-menu-text">
         <strong>Movimientos</strong>
         <small>Consultar gastos y pagos registrados</small>
       </span>
-    
-
-    <i className="fa-solid fa-chevron-right"></i>
+    <i className="fa-solid fa-chevron-right arrow"></i>
   </button>
 </div>
 

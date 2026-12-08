@@ -47,9 +47,9 @@ function ChildProfile({ hijo, onBack, canEdit, onEdit, onEditChild }) {
         >     
       `,
       showCancelButton: true,
-      confirmButtonText: "Guardar cambios",
+      confirmButtonText: "Guardar",
       cancelButtonText: "Cancelar",
-      confirmButtonColor: "#269181",
+      confirmButtonColor: "#CE3F5F",
       preConfirm: () => {
         const nombre = document
           .getElementById("hijo-nombre")

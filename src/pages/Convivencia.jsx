@@ -1043,7 +1043,7 @@ const closeSchedule = async () => {
   >
     <span className="convivencia-back-icon"><i class="fa-solid fa-circle-left"></i></span>
     <span>Volver</span>
-  </button>
+      </button>
 </div>
 
 <h2>

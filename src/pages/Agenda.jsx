@@ -486,9 +486,7 @@ const pastEvents = events.filter(
     <div className="agenda-empty">
       <span className="agenda-empty-icon">📅</span>
       <p>Todavía no hay eventos en la agenda.</p>
-      <small>
-        Agregá el primero usando el botón «Agregar evento».
-      </small>
+      
     </div>
   ) : showPastEvents ? (    
     <section className="agenda-section agenda-past-section">

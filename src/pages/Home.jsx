@@ -101,9 +101,9 @@ function Home({
         </select>
       `,
       showCancelButton: true,
-      confirmButtonText: "Guardar cambios",
+      confirmButtonText: "Guardar",
       cancelButtonText: "Cancelar",
-      confirmButtonColor: "#269181",
+      confirmButtonColor: "#CE3F5F",
       preConfirm: () => {
         const nombre = document
           .getElementById("responsable-nombre")

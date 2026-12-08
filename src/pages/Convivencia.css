@@ -476,7 +476,7 @@ h2 {
   border: none;
   border-radius: 25px;
   background-color: #eef1fa;
-  color: #2c4192;
+  color: #CE3F5F;
   font-size: 0.95rem;
   font-weight: 500;
   cursor: pointer;
@@ -486,6 +486,7 @@ h2 {
 .convivencia-back-button:hover {
   /*background-color: #e0e6f7;*/
   background-color: #CE3F5F;
+  color: #eef1fa;
 }
 
 .convivencia-back-icon {

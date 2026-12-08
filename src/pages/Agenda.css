@@ -110,24 +110,16 @@
 }
 
 .agenda-button {
-  padding: 11px 14px;
-  margin: 6px 6px 6px 0;
+  width: 100%;
+  padding: 14px;
   border: none;
-  border-radius: 9px;
+  border-radius: 12px;
   background: #CE3F5F;
-  /*background: #269181;*/
   color: white;
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  /*padding: 10px 15px;
-  border: 0;
-  border-radius: 8px;
-  background: #3158a8;
-  color: white;
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;*/
+  transition: opacity 0.2s ease;  
 }
 
 .agenda-button:hover {
