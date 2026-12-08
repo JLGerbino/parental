@@ -1590,7 +1590,7 @@ const closeSchedule = async () => {
             </p>
 
             <button
-              className="btn btn-primary"
+              className="convivencia-main-button"
               onClick={() => {
                 setSelectedSentProposal(proposal);
                 setActiveSection("detallePropuestaEnviada");
