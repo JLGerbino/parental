@@ -255,7 +255,7 @@ if (!user?.uid) {
       background: "#dee0e0",
       color: "#283655",
       iconColor: "#269181",
-      confirmButtonColor: "#35b67e",
+      confirmButtonColor: "#CE3F5F",
       didOpen: () => {
         Swal.showLoading();
       },
@@ -912,7 +912,7 @@ useEffect(() => {
       showCancelButton: true,
       confirmButtonText: t("salirGrupo"),
       cancelButtonText: t("cerrar"),
-      confirmButtonColor: "#35b67e",
+      confirmButtonColor: "#CE3F5F",
       background: "#dee0e0",
       color: "#283655",
     });
@@ -925,7 +925,7 @@ useEffect(() => {
       background: "#dee0e0",
       color: "#283655",
       iconColor: "#269181",
-      confirmButtonColor: "#35b67e",
+      confirmButtonColor: "#CE3F5F",
       didOpen: () => {
         Swal.showLoading();
       },

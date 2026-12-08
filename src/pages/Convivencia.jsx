@@ -405,31 +405,72 @@ const getDateKeysInRange = (startDate, endDate) => {
 //   return () => unsubscribe();
 // }, [groupId, user?.uid, responsableVinculado?.id]);
 
-
-  const createSchedule = () => {
-    if (!startDate || !endDate) {
-      setError("Seleccioná la fecha de inicio y la fecha de finalización.");
-      return;
-    }
-
-    if (endDate < startDate) {
-      setError("La fecha de finalización no puede ser anterior a la de inicio.");
-      return;
-    }
-
-    const totalDays = getDaysBetween(startDate, endDate);
-    const totalWeeks = Math.ceil(totalDays / 7);
-
-    const newWeeks = Array.from({ length: totalWeeks }, (_, index) =>
-      createEmptyWeek(index + 1, addDays(startDate, index * 7))
+const createSchedule = () => {
+  if (!startDate || !endDate) {
+    mostrarAdvertencia(
+      "Fechas incompletas",
+      "Seleccioná la fecha de inicio y la fecha de finalización."
     );
+    return;
+  }
 
-    setWeeks(newWeeks);
-    setActiveWeek(1);
-    setScheduleClosed(false);
-    setOtherWeeksCreated(false);
-    setError("");
-  };
+  if (endDate < startDate) {
+    mostrarAdvertencia(
+      "Fechas incorrectas",
+      "La fecha de finalización no puede ser anterior a la de inicio."
+    );
+    return;
+  }
+
+  const totalDays = getDaysBetween(startDate, endDate);
+  const totalWeeks = Math.ceil(totalDays / 7);
+
+  const newWeeks = Array.from({ length: totalWeeks }, (_, index) =>
+    createEmptyWeek(index + 1, addDays(startDate, index * 7))
+  );
+
+  setWeeks(newWeeks);
+  setActiveWeek(1);
+  setScheduleClosed(false);
+  setOtherWeeksCreated(false);
+  setError("");
+};
+
+
+const cancelSchedule = () => {
+  setWeeks([]);
+  setActiveWeek(1);
+  setExpandedDay(null);
+  setEditingPeriods([]);
+  setModalError("");
+  setError("");
+  setScheduleClosed(false);
+  setOtherWeeksCreated(false);
+};
+  // const createSchedule = () => {
+  //   if (!startDate || !endDate) {
+  //     setError("Seleccioná la fecha de inicio y la fecha de finalización.");
+  //     return;
+  //   }
+
+  //   if (endDate < startDate) {
+  //     setError("La fecha de finalización no puede ser anterior a la de inicio.");
+  //     return;
+  //   }
+
+  //   const totalDays = getDaysBetween(startDate, endDate);
+  //   const totalWeeks = Math.ceil(totalDays / 7);
+
+  //   const newWeeks = Array.from({ length: totalWeeks }, (_, index) =>
+  //     createEmptyWeek(index + 1, addDays(startDate, index * 7))
+  //   );
+
+  //   setWeeks(newWeeks);
+  //   setActiveWeek(1);
+  //   setScheduleClosed(false);
+  //   setOtherWeeksCreated(false);
+  //   setError("");
+  // };
 
   const createOtherWeeks = () => {
     if (weeks.length <= 1 || !weeks[0]) return;
@@ -1865,13 +1906,12 @@ const closeSchedule = async () => {
             {error && <p className="convivencia-error">{error}</p>}
 
             <button
-              type="button"
-              className="convivencia-main-button"
-              onClick={createSchedule}
-              disabled={!startDate || !endDate || endDate < startDate}
-            >
-              Comenzar planificación
-            </button>
+  type="button"
+  className="convivencia-main-button"
+  onClick={createSchedule}
+>
+  Comenzar planificación
+</button>
           </>
         ) : (
           <>
@@ -1885,6 +1925,17 @@ const closeSchedule = async () => {
               Período: {formatDate(startDate)} al {formatDate(endDate)}.
               Configurá todos los días incluidos en ese rango.
             </p>
+
+            <div className="convivencia-cancel-container">
+  <button
+    type="button"
+    className="convivencia-cancel-button"
+    onClick={cancelSchedule}
+  >
+    <i className="fa-solid fa-xmark"></i>
+    Cancelar planificación
+  </button>
+</div>
 
             <div className="convivencia-week-tabs">
               {weeks.map((week) => (

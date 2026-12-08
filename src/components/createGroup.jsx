@@ -51,7 +51,7 @@ export default function CreateGroup({ onGroupCreated, user }) {
         background: "#dee0e0",
         color: "#283655",
         iconColor: "#269181",
-        confirmButtonColor: "#35b67e",
+        confirmButtonColor: "#CE3F5F",
         confirmButtonText: t("cerrar"),
       });
       return;
@@ -64,7 +64,7 @@ export default function CreateGroup({ onGroupCreated, user }) {
         background: "#dee0e0",
         color: "#283655",
         iconColor: "#269181",
-        confirmButtonColor: "#35b67e",
+        confirmButtonColor: "#CE3F5F",
         confirmButtonText: t("cerrar"),
       });
       return;
@@ -86,7 +86,7 @@ export default function CreateGroup({ onGroupCreated, user }) {
         background: "#dee0e0",
         color: "#283655",
         iconColor: "#269181",
-        confirmButtonColor: "#35b67e",
+        confirmButtonColor: "#CE3F5F",
         confirmButtonText: t("cerrar"),
         className: "swal-container",
       });
@@ -100,7 +100,7 @@ export default function CreateGroup({ onGroupCreated, user }) {
         background: "#dee0e0",
         color: "#283655",
         iconColor: "#269181",
-        confirmButtonColor: "#35b67e",
+        confirmButtonColor: "#CE3F5F",
         confirmButtonText: t("cerrar"),
       });
       return;
@@ -118,7 +118,7 @@ export default function CreateGroup({ onGroupCreated, user }) {
           background: "#dee0e0",
           color: "#283655",
           iconColor: "#269181",
-          confirmButtonColor: "#35b67e",
+          confirmButtonColor: "#CE3F5F",
           confirmButtonText: t("cerrar"),
         });
 
@@ -158,7 +158,7 @@ export default function CreateGroup({ onGroupCreated, user }) {
         background: "#dee0e0",
         color: "#283655",
         iconColor: "#269181",
-        confirmButtonColor: "#35b67e",
+        confirmButtonColor: "#CE3F5F",
         confirmButtonText: t("cerrar"),
       });
       return;
@@ -171,7 +171,7 @@ export default function CreateGroup({ onGroupCreated, user }) {
         background: "#dee0e0",
         color: "#283655",
         iconColor: "#269181",
-        confirmButtonColor: "#35b67e",
+        confirmButtonColor: "#CE3F5F",
         confirmButtonText: t("cerrar"),
       });
       return;
@@ -214,7 +214,7 @@ try {
         background: "#dee0e0",
         color: "#283655",
         iconColor: "#269181",
-        confirmButtonColor: "#35b67e",
+        confirmButtonColor: "#CE3F5F",
         confirmButtonText: t("cerrar"),
       });
 
