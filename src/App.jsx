@@ -1118,8 +1118,8 @@ const handleBackFromChild = () => {
       <div className="app welcome">
         <h2 className="app-name">VINCULADOS</h2>
         {/* <LanguageSelector /> */}
-        <img src="logo.png" alt="Cuentas Claras" className="logo" />
-        <h2>{t("slogan")}</h2>
+        <img src="logo.png" alt=" Logo Vinculados" className="logo" />
+        <h2 className="slogan">{t("slogan")}</h2>
         {/* <h3>{t("slogan2")}</h3> */}
         <button className="boton" onClick={() => setStarted(true)}>
           {t("ingresar")}

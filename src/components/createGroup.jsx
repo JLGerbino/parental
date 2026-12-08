@@ -268,7 +268,7 @@ try {
                 <i className="fa-solid fa-x"></i>
               </button>
 
-              <h2>{t("crearNuevoGrupo")}</h2>
+              <h2>Crear grupo</h2>
 
               <input
                 placeholder={t("nombreGrupo")}
@@ -333,7 +333,7 @@ try {
       </div>
 
       <div className="nuevo-grupo-container">
-        <h2 className="grupo">{t("nuevoGrupo")}</h2>
+        <h2 className="grupo">Crear grupo</h2>
         <div
           onClick={() => setShowCreate(true)}
           className="nuevo nuevo-grupo"
