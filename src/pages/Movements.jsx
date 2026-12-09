@@ -693,17 +693,22 @@ return (
           </>
         ) : (
           <>
-            <div>
-              <strong>
+          <p className="movement-date">
+      {movimiento.createdAt?.toDate
+        ? movimiento.createdAt.toDate().toLocaleDateString("es-AR")
+        : "Fecha pendiente"}
+    </p> 
+    <strong>
                 {movimiento.fromName || "Responsable"} →{" "}
                 {movimiento.toName || "Responsable"}
               </strong>
+            <div>            
 
               <p>
                 {movimiento.method === "transfer"
                   ? "Transferencia"
                   : "Efectivo"}
-                {" · "}
+                {"·"}
                 {movimiento.status === "confirmed"
                   ? "Confirmado"
                   : movimiento.status === "pending"

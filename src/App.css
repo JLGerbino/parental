@@ -618,7 +618,7 @@ border-left: 6px solid #269181;
   width: 260px;
   box-sizing: border-box;
   padding: 12px;
-  background: #dee0e0;
+  background: rgb(238, 247, 250);
   color: #283655;
   border-radius: 12px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.20);
@@ -665,13 +665,51 @@ border-left: 6px solid #269181;
   border: none;
   border-radius: 6px;
   padding: 7px 10px;
-  background: #269181;
+  background: #43ADB6;
   color: white;
   cursor: pointer;
 }
 
 .agenda-section > .agenda-button {
   margin-top: 18px;
+}
+
+/* Estilos propios del menú hamburguesa */
+.settings-container .settings-menu .bottom-icon {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+  flex: none;
+
+  padding: 12px 8px;
+  font-size: 16px;
+  color: #283655;
+  text-align: left;
+}
+
+/* Iconos del menú */
+.settings-container .settings-menu .bottom-icon > i:first-child {
+  width: 22px;
+  font-size: 18px;
+  text-align: center;
+}
+
+/* Texto de las opciones */
+.settings-container .settings-menu .bottom-icon small {
+  flex: 1;
+  font-size: 14px;
+  text-align: left;
+}
+
+/* Flecha de Datos del grupo */
+.settings-container .settings-menu .bottom-icon > i:last-child:not(:first-child) {
+  margin-left: auto;
+  font-size: 12px;
 }
 
 /* Barra superior de navegación */

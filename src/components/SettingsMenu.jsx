@@ -69,7 +69,7 @@ const SettingsMenu = ({
         <small>Eliminar grupo</small>
       </div> */}
 
-      <div
+      {/* <div
         className="bottom-icon bottom-icon-inline"
         onClick={() => {
           setShowLang(!showLang);
@@ -82,7 +82,7 @@ const SettingsMenu = ({
 
       {showLang && (
         <LanguageSelector direction="vertical" />
-      )}
+      )} */}
 
     </div>
   );
