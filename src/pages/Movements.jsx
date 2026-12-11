@@ -295,7 +295,7 @@ const guardarGasto = async () => {
 
     cerrarCarga();
 
-    await mostrarExito("Gasto registrado correctamente.");
+    await mostrarExito("Gasto registrado.");
 
   } catch (error) {
     console.error("Error al guardar el gasto:", error);
@@ -600,10 +600,37 @@ return (
       </div>
     )}
 
-    {mostrarFormularioPago && deudaSeleccionada && (
-      <section className="payment-form">
+    
+{mostrarFormularioPago && deudaSeleccionada && (
+  <div
+    className="expense-modal-overlay"
+    onClick={() => {
+      setMostrarFormularioPago(false);
+      setDeudaSeleccionada(null);
+      setImportePago("");
+    }}
+  >
+    <div
+      className="expense-modal"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="expense-modal-header">
         <h3>Registrar pago</h3>
 
+        <button
+          type="button"
+          className="expense-modal-close"
+          onClick={() => {
+            setMostrarFormularioPago(false);
+            setDeudaSeleccionada(null);
+            setImportePago("");
+          }}
+        >
+          ×
+        </button>
+      </div>
+
+      <div className="expense-form">
         <p>
           <strong>{deudaSeleccionada.from}</strong> paga a{" "}
           <strong>{deudaSeleccionada.to}</strong>
@@ -628,22 +655,32 @@ return (
           <option value="cash">Efectivo</option>
         </select>
 
-        <button type="button" onClick={guardarPago}>
-          Guardar pago
-        </button>
+        <div className="expense-modal-actions">
+          <button
+            type="button"
+            className="btn-cancel-expense"
+            onClick={() => {
+              setMostrarFormularioPago(false);
+              setDeudaSeleccionada(null);
+              setImportePago("");
+            }}
+          >
+            Cancelar
+          </button>
 
-        <button
-          type="button"
-          onClick={() => {
-            setMostrarFormularioPago(false);
-            setDeudaSeleccionada(null);
-            setImportePago("");
-          }}
-        >
-          Cancelar
-        </button>
-      </section>
-    )}
+          <button
+            type="button"
+            className="btn-save-expense"
+            onClick={guardarPago}
+          >
+            Guardar pago
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
 
     <section className="movements-list">
   <h3>Historial de movimientos</h3>
@@ -702,7 +739,8 @@ return (
                 {movimiento.fromName || "Responsable"} →{" "}
                 {movimiento.toName || "Responsable"}
               </strong>
-            <div>            
+              <span>
+                        
 
               <p>
                 {movimiento.method === "transfer"
@@ -717,7 +755,7 @@ return (
                       ? "Rechazado"
                       : "Sin estado"}
               </p>
-            </div>
+            </span>
 
             <strong>
               ${(Number(movimiento.amount) || 0).toLocaleString("es-AR")}
@@ -728,6 +766,7 @@ return (
                 <div className="payment-actions">
                   <button
                     type="button"
+                    className="button-aceptar"
                     onClick={() => resolverPago(movimiento, "confirmed")}
                   >
                     Confirmar pago
@@ -735,6 +774,7 @@ return (
 
                   <button
                     type="button"
+                    className="button-rechazar"
                     onClick={() => resolverPago(movimiento, "rejected")}
                   >
                     Rechazar pago

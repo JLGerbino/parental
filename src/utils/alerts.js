@@ -2,7 +2,7 @@
 import Swal from "sweetalert2";
 
 const COLOR_PRINCIPAL = "#2c4192";
-const COLOR_EXITO = "#269181";
+const COLOR_EXITO = "#CE3F5F";
 
 // Advertencias: datos faltantes, validaciones, etc.
 export const mostrarAdvertencia = (mensaje) => {
@@ -11,7 +11,7 @@ export const mostrarAdvertencia = (mensaje) => {
     title: "Atención",
     text: mensaje,
     confirmButtonText: "Entendido",
-    confirmButtonColor: COLOR_PRINCIPAL,
+    confirmButtonColor: COLOR_EXITO,
   });
 };
 
@@ -22,7 +22,7 @@ export const mostrarError = (mensaje) => {
     title: "Ocurrió un error",
     text: mensaje,
     confirmButtonText: "Aceptar",
-    confirmButtonColor: COLOR_PRINCIPAL,
+    confirmButtonColor: COLOR_EXITO,
   });
 };
 
@@ -32,6 +32,7 @@ export const mostrarExito = (mensaje) => {
     icon: "success",
     title: "¡Listo!",
     text: mensaje,
+    iconColor: COLOR_EXITO,
     confirmButtonText: "Aceptar",
     confirmButtonColor: COLOR_EXITO,
   });

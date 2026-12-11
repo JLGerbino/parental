@@ -83,7 +83,7 @@
   width: 100%;
 }
 
-.payment-actions button {
+.button-aceptar {
   flex: 1;
   padding: 10px;
   border: none;
@@ -93,6 +93,27 @@
   font-weight: 600;
   cursor: pointer;
 }
+
+.button-aceptar:hover{
+  background: #e99aab;
+}
+
+.button-rechazar {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 9px;
+  background: #e8e8eb;
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button-rechazar:hover{
+  background: #e99aab;
+}
+
+
 
 /* Modal de gastos */
 
@@ -187,7 +208,7 @@
 .expense-checkbox input {
   width: 18px;
   height: 18px;
-  accent-color: #269181;
+  accent-color: #CE3F5F;
 }
 
 .expense-children-title {
@@ -255,6 +276,10 @@
   color: white;
   font-weight: 600;
   cursor: pointer;
+}
+
+.payment-form button:hover{
+  background: #e99aab;
 }
 
 /* Resumen del saldo */

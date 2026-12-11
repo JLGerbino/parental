@@ -48,7 +48,7 @@ h2 {
 
 .convivencia-children {
   background: #f2f7f6;
-  border-left: 4px solid #269181;
+  border-left: 4px solid #CE3F5F;
   border-radius: 6px;
   padding: 12px;
   margin: 20px 0;
@@ -78,6 +78,10 @@ h2 {
   background: #f5f7f8;
   color: #283655;
   cursor: pointer;
+}
+
+.convivencia-week-tabs button:hover{
+  background: #efeffc;
 }
 
 .convivencia-week-tabs button.active {
@@ -121,8 +125,13 @@ h2 {
   gap: 7px;
 }
 
+.convivencia-day:hover{
+  background: #efeffc; 
+}
+
 .convivencia-day.selected {
-  border: 2px solid #269181;
+  border: 2px solid yellow;
+  /*border: 2px solid #269181;*/
   background: #f0f8f6;
 }
 
@@ -229,13 +238,18 @@ h2 {
 
 .convivencia-periods-heading button {
   border: none;
-  background: #e7f3f1;
-  color: #269181;
+  background: #CE3F5F;
+  color: white;
+  /*color: #269181;*/
   border-radius: 7px;
   padding: 9px;
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
+}
+
+.convivencia-periods-heading button:hover{
+background: #e99aab;
 }
 
 .convivencia-period {
@@ -435,9 +449,13 @@ h2 {
 }
 
 .convivencia-save-button {
-  background: #269181;
+  background: #CE3F5F;
   color: white;
   min-width: 100px;
+}
+
+.convivencia-save-button:hover{
+  background: #e99aab;
 }
 
 @media (max-width: 480px) {
