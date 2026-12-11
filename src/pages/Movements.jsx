@@ -64,8 +64,24 @@ function Movements({
     setMostrarFormularioPago(true);
     setMostrarFormularioGasto(false);
     setDeudaSeleccionada(deudaPropia || null);
+
+    if (deudaPropia) {
+      setImportePago(String(deudaPropia.amount));
+      setMetodoPago("transfer");
+    }
   }
-}, [initialAction]);
+}, [initialAction, deudaPropia]);
+
+//   useEffect(() => {
+//   if (initialAction === "expense") {
+//     setMostrarFormularioGasto(true);
+//     setMostrarFormularioPago(false);
+//   } else if (initialAction === "payment") {
+//     setMostrarFormularioPago(true);
+//     setMostrarFormularioGasto(false);
+//     setDeudaSeleccionada(deudaPropia || null);
+//   }
+// }, [initialAction]);
 
 
   const movimientosOrdenados = [
@@ -635,6 +651,13 @@ return (
           <strong>{deudaSeleccionada.from}</strong> paga a{" "}
           <strong>{deudaSeleccionada.to}</strong>
         </p>
+
+        <p className="payment-debt-info">
+  Deuda pendiente:{" "}
+  <strong>
+    ${(Number(deudaSeleccionada.amount) || 0).toLocaleString("es-AR")}
+  </strong>
+</p>
 
         <label>Importe del pago</label>
         <input
