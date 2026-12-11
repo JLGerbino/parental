@@ -70,7 +70,7 @@ function Movements({
       setMetodoPago("transfer");
     }
   }
-}, [initialAction, deudaPropia]);
+}, [initialAction]);
 
 //   useEffect(() => {
 //   if (initialAction === "expense") {
