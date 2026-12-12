@@ -156,12 +156,7 @@ function ChildProfile({ hijo, onBack, canEdit, onEdit, onEditChild }) {
              <span> Editar</span>
           </button>
         )}
-      </section>
-
-      {/* <button type="button" onClick={onBack}>
-        <i className="fa-solid fa-arrow-left"></i>
-        Volver
-      </button> */}
+      </section>      
     </main>
   );
 }

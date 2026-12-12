@@ -162,15 +162,7 @@ font-size: 20px;
   transform: scale(1.1);
 }
 
-/*agregado*/
-/* .expense-some{
-border-left: 6px solid #1976d2;
-}
 
-.expense-all{
-border-left: 6px solid #269181;
-} */
-/**/
 .expense-icon{
   cursor:pointer;
   margin-right:6px;
@@ -205,7 +197,7 @@ border-left: 6px solid #269181;
 }
  
 .swal2-loader {
-  border-color: #35b67e transparent #35b67e transparent !important;
+  border-color: #CE3F5F transparent #CE3F5F transparent !important;
 }
 .modal-overlay {
   position: fixed;

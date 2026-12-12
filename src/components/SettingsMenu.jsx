@@ -59,30 +59,7 @@ const SettingsMenu = ({
       >
         <i className="fa-solid fa-house"></i>
         <small>Salir del grupo</small>
-      </div>
-
-      {/* <div
-        className="bottom-icon bottom-icon-inline"
-        onClick={onDeleteGroup}
-      >
-        <i className="fa-solid fa-trash-arrow-up"></i>
-        <small>Eliminar grupo</small>
-      </div> */}
-
-      {/* <div
-        className="bottom-icon bottom-icon-inline"
-        onClick={() => {
-          setShowLang(!showLang);
-          setShowGroupData(false);
-        }}
-      >
-        <i className="fa-solid fa-language"></i>
-        <small>Idioma</small>
-      </div>
-
-      {showLang && (
-        <LanguageSelector direction="vertical" />
-      )} */}
+      </div>     
 
     </div>
   );

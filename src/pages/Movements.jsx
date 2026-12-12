@@ -72,17 +72,6 @@ function Movements({
   }
 }, [initialAction]);
 
-//   useEffect(() => {
-//   if (initialAction === "expense") {
-//     setMostrarFormularioGasto(true);
-//     setMostrarFormularioPago(false);
-//   } else if (initialAction === "payment") {
-//     setMostrarFormularioPago(true);
-//     setMostrarFormularioGasto(false);
-//     setDeudaSeleccionada(deudaPropia || null);
-//   }
-// }, [initialAction]);
-
 
   const movimientosOrdenados = [
   ...expenses.map((gasto) => ({
@@ -711,105 +700,194 @@ return (
   {movimientosOrdenados.length === 0 ? (
     <p>Todavía no hay movimientos registrados.</p>
   ) : (
-    movimientosOrdenados.map((movimiento) => (
-      <article
-        className={
-          movimiento.tipoMovimiento === "gasto"
-            ? "expense-item"
-            : "payment-item"
-        }
-        key={`${movimiento.tipoMovimiento}-${movimiento.id}`}
-      >
-        {movimiento.tipoMovimiento === "gasto" ? (
-          <>
 
-          <p className="movement-date">
-          {" "}
-          {movimiento.createdAt?.toDate
-            ? movimiento.createdAt.toDate().toLocaleDateString("es-AR")
-            : "Fecha pendiente"}
+
+movimientosOrdenados.map((movimiento) => (
+  <article
+    className={
+      movimiento.tipoMovimiento === "gasto"
+        ? "expense-item"
+        : "payment-item"
+    }
+    key={`${movimiento.tipoMovimiento}-${movimiento.id}`}
+  >
+    <div className="movement-main">      
+      <div className="movement-header">
+  <p className="movement-date">
+    {movimiento.createdAt?.toDate
+      ? movimiento.createdAt.toDate().toLocaleDateString("es-AR")
+      : "Fecha pendiente"}
+  </p>
+  <span className={`movement-type ${
+    movimiento.tipoMovimiento === "gasto" ? "type-expense" : "type-payment"
+  }`}>
+    {movimiento.tipoMovimiento === "gasto" ? "Gasto" : "Pago"}
+  </span>
+</div>
+      {/* <p className="movement-date">
+        {movimiento.createdAt?.toDate
+          ? movimiento.createdAt.toDate().toLocaleDateString("es-AR")
+          : "Fecha pendiente"}
+      </p> */}
+
+      <strong className="movement-title">
+        {movimiento.tipoMovimiento === "gasto"
+          ? movimiento.descripcion || "Gasto sin descripción"
+          : `${movimiento.fromName || "Responsable"} → ${movimiento.toName || "Responsable"}`}
+      </strong>
+
+      {movimiento.tipoMovimiento === "gasto" ? (
+        <p className="movement-detail">
+          Pagó {movimiento.responsableNombre || "Responsable"}
+          {" · "}
+          {movimiento.tipo === "exclusivo" ? "Exclusivo" : "Compartido"}
         </p>
+      ) : (
+        <p className="movement-detail">
+          {movimiento.method === "transfer" ? "Transferencia" : "Efectivo"}
+          {" · "}
+          {movimiento.status === "confirmed"
+            ? "Confirmado"
+            : movimiento.status === "pending"
+              ? "Pendiente"
+              : movimiento.status === "rejected"
+                ? "Rechazado"
+                : "Sin estado"}
+        </p>
+      )}
+    </div>
+
+    <strong className="movement-amount">
+      ${(Number(
+        movimiento.tipoMovimiento === "gasto"
+          ? movimiento.importe
+          : movimiento.amount
+      ) || 0).toLocaleString("es-AR")}
+    </strong>
+
+    {movimiento.tipoMovimiento === "pago" &&
+      movimiento.status === "pending" &&
+      movimiento.toResponsibleId === responsableVinculado?.id && (
+        <div className="payment-actions">
+          <button
+            type="button"
+            className="button-aceptar"
+            onClick={() => resolverPago(movimiento, "confirmed")}
+          >
+            Confirmar pago
+          </button>
+
+          <button
+            type="button"
+            className="button-rechazar"
+            onClick={() => resolverPago(movimiento, "rejected")}
+          >
+            Rechazar pago
+          </button>
+        </div>
+      )}
+  </article>
+))
+
+    // movimientosOrdenados.map((movimiento) => (
+    //   <article
+    //     className={
+    //       movimiento.tipoMovimiento === "gasto"
+    //         ? "expense-item"
+    //         : "payment-item"
+    //     }
+    //     key={`${movimiento.tipoMovimiento}-${movimiento.id}`}
+    //   >
+    //     {movimiento.tipoMovimiento === "gasto" ? (
+    //       <>
+
+    //       <p className="movement-date">
+    //       {" "}
+    //       {movimiento.createdAt?.toDate
+    //         ? movimiento.createdAt.toDate().toLocaleDateString("es-AR")
+    //         : "Fecha pendiente"}
+    //     </p>
 
 
-            <div>
-              <strong>
-                {movimiento.descripcion || "Gasto sin descripción"}
-              </strong>
+    //         <div>
+    //           <strong>
+    //             {movimiento.descripcion || "Gasto sin descripción"}
+    //           </strong>
 
-              <p>
-                Pagó: {movimiento.responsableNombre || "Responsable"}
-              </p>
+    //           <p>
+    //             Pagó: {movimiento.responsableNombre || "Responsable"}
+    //           </p>
 
-              <p>
-                {movimiento.tipo === "exclusivo"
-                  ? "Exclusivo"
-                  : "Compartido"}
-              </p>
-            </div>
+    //           <p>
+    //             {movimiento.tipo === "exclusivo"
+    //               ? "Exclusivo"
+    //               : "Compartido"}
+    //           </p>
+    //         </div>
 
-            <strong>
-              ${(Number(movimiento.importe) || 0).toLocaleString("es-AR")}
-            </strong>
-          </>
-        ) : (
-          <>
-          <p className="movement-date">
-      {movimiento.createdAt?.toDate
-        ? movimiento.createdAt.toDate().toLocaleDateString("es-AR")
-        : "Fecha pendiente"}
-    </p> 
-    <strong>
-                {movimiento.fromName || "Responsable"} →{" "}
-                {movimiento.toName || "Responsable"}
-              </strong>
-              <span>
+    //         <strong>
+    //           ${(Number(movimiento.importe) || 0).toLocaleString("es-AR")}
+    //         </strong>
+    //       </>
+    //     ) : (
+    //       <>
+    //       <p className="movement-date">
+    //   {movimiento.createdAt?.toDate
+    //     ? movimiento.createdAt.toDate().toLocaleDateString("es-AR")
+    //     : "Fecha pendiente"}
+    // </p> 
+    // <strong>
+    //             {movimiento.fromName || "Responsable"} →{" "}
+    //             {movimiento.toName || "Responsable"}
+    //           </strong>
+    //           <span>
                         
 
-              <p>
-                {movimiento.method === "transfer"
-                  ? "Transferencia"
-                  : "Efectivo"}
-                {"·"}
-                {movimiento.status === "confirmed"
-                  ? "Confirmado"
-                  : movimiento.status === "pending"
-                    ? "Pendiente"
-                    : movimiento.status === "rejected"
-                      ? "Rechazado"
-                      : "Sin estado"}
-              </p>
-            </span>
+    //           <p>
+    //             {movimiento.method === "transfer"
+    //               ? "Transferencia"
+    //               : "Efectivo"}
+    //             {"·"}
+    //             {movimiento.status === "confirmed"
+    //               ? "Confirmado"
+    //               : movimiento.status === "pending"
+    //                 ? "Pendiente"
+    //                 : movimiento.status === "rejected"
+    //                   ? "Rechazado"
+    //                   : "Sin estado"}
+    //           </p>
+    //         </span>
 
-            <strong>
-              ${(Number(movimiento.amount) || 0).toLocaleString("es-AR")}
-            </strong>
+    //         <strong>
+    //           ${(Number(movimiento.amount) || 0).toLocaleString("es-AR")}
+    //         </strong>
 
-            {movimiento.status === "pending" &&
-              movimiento.toResponsibleId === responsableVinculado?.id && (
-                <div className="payment-actions">
-                  <button
-                    type="button"
-                    className="button-aceptar"
-                    onClick={() => resolverPago(movimiento, "confirmed")}
-                  >
-                    Confirmar pago
-                  </button>
+    //         {movimiento.status === "pending" &&
+    //           movimiento.toResponsibleId === responsableVinculado?.id && (
+    //             <div className="payment-actions">
+    //               <button
+    //                 type="button"
+    //                 className="button-aceptar"
+    //                 onClick={() => resolverPago(movimiento, "confirmed")}
+    //               >
+    //                 Confirmar pago
+    //               </button>
 
-                  <button
-                    type="button"
-                    className="button-rechazar"
-                    onClick={() => resolverPago(movimiento, "rejected")}
-                  >
-                    Rechazar pago
-                  </button>
-                </div>
-              )}
-          </>
-        )}
+    //               <button
+    //                 type="button"
+    //                 className="button-rechazar"
+    //                 onClick={() => resolverPago(movimiento, "rejected")}
+    //               >
+    //                 Rechazar pago
+    //               </button>
+    //             </div>
+    //           )}
+    //       </>
+    //     )}
 
         
-      </article>
-    ))
+    //   </article>
+    // ))
   )}
 </section>   
 

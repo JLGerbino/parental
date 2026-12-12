@@ -315,6 +315,79 @@
   color: #CE3F5F;
 }
 
+
+/* Organización de las tarjetas de movimientos */
+
+.expense-item,
+.payment-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.movement-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+}
+
+.movement-date {
+  margin: 0 !important;
+  font-size: 12px !important;
+  color: #68738a;
+  opacity: 1 !important;
+}
+
+.movement-title {
+  color: #283655;
+  font-size: 15px;
+}
+
+.movement-detail {
+  margin: 0 !important;
+  font-size: 13px !important;
+  color: #68738a;
+  opacity: 1 !important;
+}
+
+.movement-amount {
+  color: #283655;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.payment-actions {
+  flex-basis: 100%;
+}
+
+.movement-header {
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+}
+
+.movement-type {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.type-expense {
+  background: #fce5e9;
+  color: #CE3F5F;
+}
+
+.type-payment {
+  background: #dceef7;
+  color: #28769a;
+}
+
 @media (max-width: 480px) {
   .expense-modal {
     padding: 18px;

@@ -50,7 +50,7 @@ export default function CreateGroup({ onGroupCreated, user }) {
         title: t("faltaNombreGrupo"),
         background: "#dee0e0",
         color: "#283655",
-        iconColor: "#269181",
+        iconColor: "#CE3F5F",
         confirmButtonColor: "#CE3F5F",
         confirmButtonText: t("cerrar"),
       });
@@ -63,7 +63,7 @@ export default function CreateGroup({ onGroupCreated, user }) {
         title: t("codigoDebeTener6"),
         background: "#dee0e0",
         color: "#283655",
-        iconColor: "#269181",
+        iconColor: "#CE3F5F",
         confirmButtonColor: "#CE3F5F",
         confirmButtonText: t("cerrar"),
       });
@@ -85,7 +85,7 @@ export default function CreateGroup({ onGroupCreated, user }) {
         icon: "error",
         background: "#dee0e0",
         color: "#283655",
-        iconColor: "#269181",
+        iconColor: "#CE3F5F",
         confirmButtonColor: "#CE3F5F",
         confirmButtonText: t("cerrar"),
         className: "swal-container",
@@ -99,7 +99,7 @@ export default function CreateGroup({ onGroupCreated, user }) {
         title: t("ingresaNombreAdmin"),
         background: "#dee0e0",
         color: "#283655",
-        iconColor: "#269181",
+        iconColor: "#CE3F5F",
         confirmButtonColor: "#CE3F5F",
         confirmButtonText: t("cerrar"),
       });
@@ -117,7 +117,7 @@ export default function CreateGroup({ onGroupCreated, user }) {
           title: t("PINDebeTener4"),
           background: "#dee0e0",
           color: "#283655",
-          iconColor: "#269181",
+          iconColor: "#CE3F5F",
           confirmButtonColor: "#CE3F5F",
           confirmButtonText: t("cerrar"),
         });
@@ -157,7 +157,7 @@ export default function CreateGroup({ onGroupCreated, user }) {
         title: t("faltaNombreGrupo"),
         background: "#dee0e0",
         color: "#283655",
-        iconColor: "#269181",
+        iconColor: "#CE3F5F",
         confirmButtonColor: "#CE3F5F",
         confirmButtonText: t("cerrar"),
       });
@@ -170,7 +170,7 @@ export default function CreateGroup({ onGroupCreated, user }) {
         title: t("codigoDebeTener6"),
         background: "#dee0e0",
         color: "#283655",
-        iconColor: "#269181",
+        iconColor: "#CE3F5F",
         confirmButtonColor: "#CE3F5F",
         confirmButtonText: t("cerrar"),
       });
@@ -213,7 +213,7 @@ try {
         title: t("noExisteGrupo"),
         background: "#dee0e0",
         color: "#283655",
-        iconColor: "#269181",
+        iconColor: "#CE3F5F",
         confirmButtonColor: "#CE3F5F",
         confirmButtonText: t("cerrar"),
       });
@@ -236,7 +236,7 @@ try {
     <div>
       <div className="card">
         {/* <h2>{t("yaTenesGrupo")}</h2> */}
-        <h4>Si ya tenés un grupo</h4>
+        <h4>Si ya tenés tu grupo</h4>
         <h4>familiar ingresá acá</h4>
         <div>
           <input

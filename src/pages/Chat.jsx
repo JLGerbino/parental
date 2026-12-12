@@ -32,7 +32,6 @@ function Chat({ groupId, user, responsables = [] }) {
   const [chatProfiles, setChatProfiles] = useState([]);
 
   // Perfil del usuario dentro del grupo
-  // Perfil del usuario dentro del grupo
 useEffect(() => {
   if (!groupId || !user?.uid) return;
 
