@@ -388,6 +388,26 @@
   color: #28769a;
 }
 
+/* Estados de los pagos */
+
+.payment-status {
+  font-weight: 700;
+  opacity: 1;
+}
+
+.status-confirmed {
+  color: #21845b;
+}
+
+.status-pending {
+  color: #c47b16;
+}
+
+.status-rejected {
+  color: #777777;
+  opacity: 0.55;
+}
+
 @media (max-width: 480px) {
   .expense-modal {
     padding: 18px;

@@ -744,16 +744,31 @@ movimientosOrdenados.map((movimiento) => (
         </p>
       ) : (
         <p className="movement-detail">
-          {movimiento.method === "transfer" ? "Transferencia" : "Efectivo"}
-          {" · "}
-          {movimiento.status === "confirmed"
-            ? "Confirmado"
-            : movimiento.status === "pending"
-              ? "Pendiente"
-              : movimiento.status === "rejected"
-                ? "Rechazado"
-                : "Sin estado"}
-        </p>
+  {movimiento.method === "transfer" ? "Transferencia" : "Efectivo"}
+  {" · "}
+  <strong
+    className={`payment-status status-${movimiento.status}`}
+  >
+    {movimiento.status === "confirmed"
+      ? "Confirmado"
+      : movimiento.status === "pending"
+        ? "Pendiente"
+        : movimiento.status === "rejected"
+          ? "Rechazado"
+          : "Sin estado"}
+  </strong>
+</p>
+        // <p className="movement-detail">
+        //   {movimiento.method === "transfer" ? "Transferencia" : "Efectivo"}
+        //   {" · "}
+        //   {movimiento.status === "confirmed"
+        //     ? "Confirmado"
+        //     : movimiento.status === "pending"
+        //       ? "Pendiente"
+        //       : movimiento.status === "rejected"
+        //         ? "Rechazado"
+        //         : "Sin estado"}
+        // </p>
       )}
     </div>
 
