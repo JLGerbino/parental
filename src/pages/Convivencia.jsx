@@ -189,7 +189,8 @@ console.log("Sección inicial recibida:", initialSection);
   const [selectedRegimeId, setSelectedRegimeId] = useState(null);
   const [regimeOrigin, setRegimeOrigin] = useState(null);
   const [withdrawingProposalId, setWithdrawingProposalId] = useState(null);
-
+  const [dayMode, setDayMode] = useState("full");
+  const [selectedResponsibleId, setSelectedResponsibleId] = useState("");
   const currentWeek = weeks.find((week) => week.id === activeWeek);
   
 
@@ -500,20 +501,50 @@ const cancelSchedule = () => {
   };
 
   const openDay = (dayIndex) => {
-    if (scheduleClosed) return;
+  if (scheduleClosed) return;
 
-    const periods = currentWeek.days[dayIndex].periods;
-    setEditingPeriods(periods.map((period) => ({ ...period })));
-    setExpandedDay(dayIndex);
-    setModalError("");
-    setError("");
-  };
+  const periods = currentWeek.days[dayIndex].periods;
 
-  const closeDay = () => {
-    setExpandedDay(null);
-    setEditingPeriods([]);
-    setModalError("");
-  };
+  setEditingPeriods(periods.map((period) => ({ ...period })));
+
+  const isFullDay =
+    periods.length === 1 &&
+    periods[0].start === "00:00" &&
+    periods[0].end === "24:00";
+
+  setDayMode(
+    isFullDay || periods.length === 0 ? "full" : "periods"
+  );
+
+  setSelectedResponsibleId(periods[0]?.responsibleId || "");
+
+  setExpandedDay(dayIndex);
+  setModalError("");
+  setError("");
+};
+
+const closeDay = () => {
+  setExpandedDay(null);
+  setEditingPeriods([]);
+  setModalError("");
+  setDayMode("full");
+  setSelectedResponsibleId("");
+};
+  // const openDay = (dayIndex) => {
+  //   if (scheduleClosed) return;
+
+  //   const periods = currentWeek.days[dayIndex].periods;
+  //   setEditingPeriods(periods.map((period) => ({ ...period })));
+  //   setExpandedDay(dayIndex);
+  //   setModalError("");
+  //   setError("");
+  // };
+
+  // const closeDay = () => {
+  //   setExpandedDay(null);
+  //   setEditingPeriods([]);
+  //   setModalError("");
+  // };
 
   const updateEditingPeriod = (periodIndex, field, value) => {
     setEditingPeriods((previous) =>
@@ -542,17 +573,58 @@ const cancelSchedule = () => {
     setModalError("");
   };
 
+
   const setFullDay = (responsibleId) => {
+  setSelectedResponsibleId(responsibleId);
+
+  setEditingPeriods([
+    {
+      start: "00:00",
+      end: "24:00",
+      responsibleId,
+    },
+  ]);
+
+  setDayMode("full");
+  setModalError("");
+};
+
+const selectPeriodMode = () => {
+  if (!selectedResponsibleId) {
+    setModalError("Primero seleccioná un responsable.");
+    return;
+  }
+
+  const isCurrentlyFullDay =
+    editingPeriods.length === 1 &&
+    editingPeriods[0].start === "00:00" &&
+    editingPeriods[0].end === "24:00";
+
+  if (isCurrentlyFullDay || editingPeriods.length === 0) {
     setEditingPeriods([
       {
-        start: "00:00",
-        end: "24:00",
-        responsibleId,
+        start: "",
+        end: "",
+        responsibleId: selectedResponsibleId,
       },
     ]);
+  }
 
-    setModalError("");
-  };
+  setDayMode("periods");
+  setModalError("");
+};
+  
+  // const setFullDay = (responsibleId) => {
+  //   setEditingPeriods([
+  //     {
+  //       start: "00:00",
+  //       end: "24:00",
+  //       responsibleId,
+  //     },
+  //   ]);
+
+  //   setModalError("");
+  // };
 
   const saveDay = () => {
     const validationError = validateDay({
@@ -2084,7 +2156,205 @@ const closeSchedule = async () => {
             aria-modal="true"
             aria-labelledby="convivencia-modal-title"
           >
-            <div className="convivencia-modal-header">
+            {/* de aca */}
+
+<div className="convivencia-modal-header">
+  <div>
+    <h3 id="convivencia-modal-title">
+      {getDayName(currentWeek.days[expandedDay].date)}{" "}
+      {formatDate(currentWeek.days[expandedDay].date)}
+    </h3>
+    <span>Semana {activeWeek}</span>
+  </div>
+
+  <button type="button" onClick={closeDay} aria-label="Cerrar">
+    <i className="fa-solid fa-xmark"></i>
+  </button>
+</div>
+
+<p>¿Quién estará a cargo?</p>
+
+<div className="convivencia-responsibles">
+  {responsables.map((responsable, index) => {
+    const selected = selectedResponsibleId === responsable.id;
+    const color = index === 0 ? "#4389CE" : "#269181";
+
+    return (
+      <button
+        type="button"
+        key={responsable.id}
+        className={`convivencia-responsible-option ${
+          selected ? "selected" : ""
+        }`}
+        style={
+          selected
+            ? { backgroundColor: color, borderColor: color }
+            : {}
+        }
+
+        onClick={() => {
+  if (dayMode === "full") {
+    setFullDay(responsable.id);
+  } else {
+    setSelectedResponsibleId(responsable.id);
+    setModalError("");
+  }
+}}
+//         onClick={() => {
+//   setSelectedResponsibleId(responsable.id);
+//   setModalError("");
+// }}
+      >
+        <i className="fa-solid fa-user"></i>
+        <strong>{responsable.nombre}</strong>
+        {selected && (
+          <i className="fa-solid fa-check convivencia-responsible-check"></i>
+        )}
+      </button>
+    );
+  })}
+</div>
+
+<div className="convivencia-mode-heading">
+  <strong>¿Cómo se distribuye el día?</strong>
+</div>
+
+<div className="convivencia-mode-options">
+  <button
+    type="button"
+    className={`convivencia-mode-option ${
+      dayMode === "full" ? "active" : ""
+    }`}
+    disabled={!selectedResponsibleId}
+    onClick={() => setFullDay(selectedResponsibleId)}
+  >
+    <i className="fa-solid fa-sun"></i>
+    <span>
+      <strong>Todo el día</strong>
+      <small>Un responsable durante las 24 horas.</small>
+    </span>
+    {dayMode === "full" && (
+      <i className="fa-solid fa-circle-check"></i>
+    )}
+  </button>
+
+  <button
+    type="button"
+    className={`convivencia-mode-option ${
+      dayMode === "periods" ? "active" : ""
+    }`}
+    disabled={!selectedResponsibleId}
+    onClick={selectPeriodMode}
+  >
+    <i className="fa-solid fa-clock"></i>
+    <span>
+      <strong>Distribución por horarios</strong>
+      <small>Dividir el día en distintos tramos.</small>
+    </span>
+    {dayMode === "periods" && (
+      <i className="fa-solid fa-circle-check"></i>
+    )}
+  </button>
+</div>
+
+{dayMode === "periods" && (
+  <>
+    <div className="convivencia-periods-heading">
+      <strong>Distribución por horarios</strong>
+      <button type="button" onClick={addPeriod}>
+        <i className="fa-solid fa-plus"></i> Agregar tramo
+      </button>
+    </div>
+
+    <div className="convivencia-modal-periods">
+      {editingPeriods.map((period, periodIndex) => (
+        <div className="convivencia-period" key={periodIndex}>
+          <div className="convivencia-period-header">
+            <strong>Tramo {periodIndex + 1}</strong>
+            <button
+              type="button"
+              onClick={() => removePeriod(periodIndex)}
+              aria-label={`Eliminar tramo ${periodIndex + 1}`}
+            >
+              <i className="fa-solid fa-trash"></i>
+            </button>
+          </div>
+
+          <label>Desde</label>
+          <select
+            value={period.start}
+            onChange={(e) =>
+              updateEditingPeriod(periodIndex, "start", e.target.value)
+            }
+          >
+            <option value="">Hora de inicio</option>
+            {hours.map((hour) => (
+              <option key={hour} value={hour}>{hour}</option>
+            ))}
+          </select>
+
+          <label>Hasta</label>
+          <select
+            value={period.end}
+            onChange={(e) =>
+              updateEditingPeriod(periodIndex, "end", e.target.value)
+            }
+          >
+            <option value="">Hora de finalización</option>
+            {endHours.map((hour) => (
+              <option key={hour} value={hour}>{hour}</option>
+            ))}
+          </select>
+
+          <label>¿Con quién?</label>
+          <select
+            value={period.responsibleId}
+            onChange={(e) =>
+              updateEditingPeriod(
+                periodIndex,
+                "responsibleId",
+                e.target.value
+              )
+            }
+          >
+            <option value="">Seleccionar responsable</option>
+            {responsables.map((responsable) => (
+              <option key={responsable.id} value={responsable.id}>
+                {responsable.nombre}
+              </option>
+            ))}
+          </select>
+        </div>
+      ))}
+    </div>
+  </>
+)}
+
+{modalError && (
+  <p className="convivencia-error convivencia-modal-error">
+    {modalError}
+  </p>
+)}
+
+<div className="convivencia-modal-actions">
+  <button
+    type="button"
+    className="convivencia-cancel-button"
+    onClick={closeDay}
+  >
+    Cancelar
+  </button>
+
+  <button
+    type="button"
+    className="convivencia-save-button"
+    onClick={saveDay}
+  >
+    Listo
+  </button>
+</div>
+
+            {/* <div className="convivencia-modal-header">
               <div>
                 <h3 id="convivencia-modal-title">
                   {getDayName(currentWeek.days[expandedDay].date)}{" "}
@@ -2225,7 +2495,8 @@ const closeSchedule = async () => {
               >
                 Listo
               </button>
-            </div>
+            </div> */}
+            {/* hasta aca? */}
           </div>
         </div>
       )}

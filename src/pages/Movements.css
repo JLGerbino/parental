@@ -404,8 +404,46 @@
 }
 
 .status-rejected {
-  color: #777777;
+  color: red;
   opacity: 0.55;
+}
+
+.movements-close-period {
+  margin: 20px 0 28px;
+  text-align: center;
+}
+
+.button-close-period {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: #283655;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.button-close-period:hover:not(:disabled) {
+  background: #43ADB6;
+}
+
+.button-close-period:disabled {
+  background: #d1d5db;
+  color: #777;
+  cursor: not-allowed;
+}
+
+.movements-close-period p {
+  margin-top: 9px;
+  font-size: 12px;
+  color: #68738a;
 }
 
 @media (max-width: 480px) {

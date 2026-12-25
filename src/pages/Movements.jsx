@@ -56,6 +56,11 @@ function Movements({
     (deuda) => deuda.fromResponsibleId === responsableVinculado?.id
   );
 
+  const puedeCerrarPeriodo =
+  expenses.length + payments.length > 0 &&
+  resultado.deudas.length === 0 &&
+  !payments.some((pago) => pago.status === "pending");
+
   useEffect(() => {
   if (initialAction === "expense") {
     setMostrarFormularioGasto(true);
@@ -462,6 +467,29 @@ return (
   )}
 </section>
 
+<section className="movements-close-period">
+  <button
+    type="button"
+    className="button-close-period"
+    disabled={!puedeCerrarPeriodo}
+    onClick={() =>
+      mostrarAdvertencia(
+        "El cierre de períodos estará disponible en el próximo paso."
+      )
+    }
+  >
+    <i className="fa-solid fa-box-archive"></i>
+    Cerrar período
+  </button>
+
+  {!puedeCerrarPeriodo && (
+    <p>
+      Para cerrar el período, ambos responsables deben estar al día
+      y no debe haber pagos pendientes.
+    </p>
+  )}
+</section>
+
 <section className="movements-actions">
       <button
         type="button"
@@ -758,17 +786,7 @@ movimientosOrdenados.map((movimiento) => (
           : "Sin estado"}
   </strong>
 </p>
-        // <p className="movement-detail">
-        //   {movimiento.method === "transfer" ? "Transferencia" : "Efectivo"}
-        //   {" · "}
-        //   {movimiento.status === "confirmed"
-        //     ? "Confirmado"
-        //     : movimiento.status === "pending"
-        //       ? "Pendiente"
-        //       : movimiento.status === "rejected"
-        //         ? "Rechazado"
-        //         : "Sin estado"}
-        // </p>
+        
       )}
     </div>
 
@@ -804,105 +822,8 @@ movimientosOrdenados.map((movimiento) => (
   </article>
 ))
 
-    // movimientosOrdenados.map((movimiento) => (
-    //   <article
-    //     className={
-    //       movimiento.tipoMovimiento === "gasto"
-    //         ? "expense-item"
-    //         : "payment-item"
-    //     }
-    //     key={`${movimiento.tipoMovimiento}-${movimiento.id}`}
-    //   >
-    //     {movimiento.tipoMovimiento === "gasto" ? (
-    //       <>
-
-    //       <p className="movement-date">
-    //       {" "}
-    //       {movimiento.createdAt?.toDate
-    //         ? movimiento.createdAt.toDate().toLocaleDateString("es-AR")
-    //         : "Fecha pendiente"}
-    //     </p>
-
-
-    //         <div>
-    //           <strong>
-    //             {movimiento.descripcion || "Gasto sin descripción"}
-    //           </strong>
-
-    //           <p>
-    //             Pagó: {movimiento.responsableNombre || "Responsable"}
-    //           </p>
-
-    //           <p>
-    //             {movimiento.tipo === "exclusivo"
-    //               ? "Exclusivo"
-    //               : "Compartido"}
-    //           </p>
-    //         </div>
-
-    //         <strong>
-    //           ${(Number(movimiento.importe) || 0).toLocaleString("es-AR")}
-    //         </strong>
-    //       </>
-    //     ) : (
-    //       <>
-    //       <p className="movement-date">
-    //   {movimiento.createdAt?.toDate
-    //     ? movimiento.createdAt.toDate().toLocaleDateString("es-AR")
-    //     : "Fecha pendiente"}
-    // </p> 
-    // <strong>
-    //             {movimiento.fromName || "Responsable"} →{" "}
-    //             {movimiento.toName || "Responsable"}
-    //           </strong>
-    //           <span>
-                        
-
-    //           <p>
-    //             {movimiento.method === "transfer"
-    //               ? "Transferencia"
-    //               : "Efectivo"}
-    //             {"·"}
-    //             {movimiento.status === "confirmed"
-    //               ? "Confirmado"
-    //               : movimiento.status === "pending"
-    //                 ? "Pendiente"
-    //                 : movimiento.status === "rejected"
-    //                   ? "Rechazado"
-    //                   : "Sin estado"}
-    //           </p>
-    //         </span>
-
-    //         <strong>
-    //           ${(Number(movimiento.amount) || 0).toLocaleString("es-AR")}
-    //         </strong>
-
-    //         {movimiento.status === "pending" &&
-    //           movimiento.toResponsibleId === responsableVinculado?.id && (
-    //             <div className="payment-actions">
-    //               <button
-    //                 type="button"
-    //                 className="button-aceptar"
-    //                 onClick={() => resolverPago(movimiento, "confirmed")}
-    //               >
-    //                 Confirmar pago
-    //               </button>
-
-    //               <button
-    //                 type="button"
-    //                 className="button-rechazar"
-    //                 onClick={() => resolverPago(movimiento, "rejected")}
-    //               >
-    //                 Rechazar pago
-    //               </button>
-    //             </div>
-    //           )}
-    //       </>
-    //     )}
-
-        
-    //   </article>
-    // ))
+    
+    
   )}
 </section>   
 
